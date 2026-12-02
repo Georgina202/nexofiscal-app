@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">NexoFiscal</string>
+    <string name="title_activity_main">NexoFiscal</string>
+    <string name="package_name">local.nexofiscal.app</string>
+    <string name="custom_url_scheme">local.nexofiscal.app</string>
+</resources>
