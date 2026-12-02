@@ -1,0 +1,57 @@
+<ion-header>
+  <ion-toolbar><ion-title>NexoFiscal</ion-title></ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <app-module-navigation />
+  <h1>Panel de estadísticas</h1>
+
+  @let state = controller.state();
+  @switch (state.kind) {
+    @case ('loading') {
+      <p class="loading" role="status"><ion-spinner aria-hidden="true" /> Cargando estadísticas…</p>
+    }
+    @case ('session') {
+      <p role="status">{{ state.message }}</p>
+    }
+    @case ('error') {
+      <p role="alert">{{ state.message }}</p>
+      @if (state.waiting) {
+        <p role="status">Espera el plazo indicado por el servidor antes de reintentar.</p>
+      }
+      <ion-button [disabled]="state.waiting" (click)="controller.load()">Reintentar</ion-button>
+    }
+    @case ('ready') {
+      <dl class="summary" aria-label="Resumen de facturación">
+        <div><dt>Total facturado</dt><dd>{{ currencyFormat.format(state.summary.total) }}</dd></div>
+        <div><dt>Total del ITBIS</dt><dd>{{ currencyFormat.format(state.summary.itbis) }}</dd></div>
+        <div><dt>Cantidad de facturas</dt><dd>{{ countFormat.format(state.summary.facturas) }}</dd></div>
+      </dl>
+
+      @if (state.summary.facturas === 0) {
+        <p role="status">Todavía no tienes facturas en el resumen.</p>
+      }
+
+      <section aria-labelledby="chart-title">
+        <h2 id="chart-title">Facturas por día</h2>
+        @if (state.bars.length) {
+          <div class="chart-scroll" tabindex="0" role="region" aria-labelledby="chart-title">
+            <ul class="chart" aria-label="Cantidad de facturas por fecha">
+              @for (bar of state.bars; track bar.date) {
+                <li>
+                  <div class="bar-track" aria-hidden="true">
+                    <div class="bar" [style.height.%]="bar.height"></div>
+                  </div>
+                  <time [attr.datetime]="bar.date" [attr.aria-label]="bar.date">{{ bar.label }}</time>
+                  <strong>{{ countFormat.format(bar.count) }}</strong>
+                </li>
+              }
+            </ul>
+          </div>
+        } @else {
+          <p>No hay datos diarios para mostrar.</p>
+        }
+      </section>
+    }
+  }
+</ion-content>
