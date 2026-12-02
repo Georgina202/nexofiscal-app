@@ -4,6 +4,6 @@ export const routes: Routes = [
   {
     path: '',
     title: 'Panel',
-    loadComponent: () => import('../../shared/views/feature-shell.component').then(m => m.FeatureShellComponent),
+    loadComponent: () => import('./views/dashboard.page').then(m => m.DashboardPage),
   },
 ];
