@@ -23,9 +23,9 @@
     }
     @case ('ready') {
       <dl class="summary" aria-label="Resumen de facturación">
-        <div><dt>Total facturado</dt><dd>{{ currencyFormat.format(state.summary.total) }}</dd></div>
+        <div class="summary-total"><dt>Total facturado</dt><dd>{{ currencyFormat.format(state.summary.total) }}</dd></div>
         <div><dt>Total del ITBIS</dt><dd>{{ currencyFormat.format(state.summary.itbis) }}</dd></div>
-        <div><dt>Cantidad de facturas</dt><dd>{{ countFormat.format(state.summary.facturas) }}</dd></div>
+        <div><dt>Facturas emitidas</dt><dd>{{ countFormat.format(state.summary.facturas) }}</dd></div>
       </dl>
 
       @if (state.summary.facturas === 0) {

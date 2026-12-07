@@ -7,7 +7,7 @@ import { DashboardController } from '../controllers/dashboard.controller';
   imports: [IonButton, IonContent, IonHeader, IonSpinner, IonTitle, IonToolbar, ModuleNavigationComponent],
   providers: [DashboardController],
   templateUrl: './dashboard.page.html',
-  styleUrl: './dashboard.page.css',
+  styleUrl: './dashboard.page.scss',
 })
 export class DashboardPage {
   protected readonly controller = inject(DashboardController);
