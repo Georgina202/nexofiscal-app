@@ -1,0 +1,170 @@
+<header class="bar">
+  <a class="bar-link" routerLink="/invoices"><app-icon name="chevron-left" /> Facturas</a>
+  <h1 class="bar-title">Detalle</h1>
+  <button type="button" class="bar-btn" (click)="ctrl.load()" [disabled]="ctrl.busy() !== null || ctrl.cooldown.remaining() > 0" aria-label="Actualizar estado">
+    <app-icon name="refresh" />
+  </button>
+</header>
+
+<main class="page">
+  @if (ctrl.errorMessage()) {
+    <p class="alert" role="alert">
+      {{ ctrl.errorMessage() }}
+      @if (ctrl.cooldown.remaining() > 0) { Podrás reintentar en {{ ctrl.cooldown.remaining() }} s. }
+    </p>
+  }
+  @if (ctrl.notice()) { <p class="notice" role="status">{{ ctrl.notice() }}</p> }
+
+  @switch (ctrl.status()) {
+    @case ('loading') {
+      <div class="state" role="status"><span class="spinner"></span><span>Cargando factura…</span></div>
+    }
+    @case ('session') {
+      <div class="state">
+        <p>Inicia sesión para ver esta factura.</p>
+        <a class="btn btn-primary" routerLink="/auth">Ir a acceso</a>
+      </div>
+    }
+    @case ('error') {
+      <div class="state">
+        <button type="button" class="btn btn-primary" (click)="ctrl.load()" [disabled]="ctrl.cooldown.remaining() > 0">Reintentar</button>
+        <a class="btn btn-outline" routerLink="/invoices">Volver a la lista</a>
+      </div>
+    }
+    @case ('ready') {
+      @if (ctrl.factura(); as f) {
+        <section class="card">
+          <div class="row">
+            <div>
+              <p class="muted">{{ f.tipo_nombre }}</p>
+              <h2 class="ncf-big">{{ f.ncf }}</h2>
+            </div>
+            <span class="chip" [class]="f.estado_dgii">{{ estadoLabel(f.estado_dgii) }}</span>
+          </div>
+          @if (f.anulada) {
+            <p class="alert alert-warn" style="margin-top: 16px">Esta factura fue anulada con una nota de crédito.</p>
+          }
+          <dl class="facts">
+            <div><dt>Fecha de emisión</dt><dd>{{ f.fecha_emision | date: 'dd/MM/yyyy' }}</dd></div>
+            <div><dt>Cliente</dt><dd>{{ f.receptor?.razon_social || 'Consumidor final' }}</dd></div>
+            @if (f.receptor?.rnc) { <div><dt>RNC</dt><dd>{{ f.receptor?.rnc }}</dd></div> }
+            @if (f.referencia) { <div><dt>Referencia</dt><dd>{{ f.referencia.ncf }}</dd></div> }
+            @if (f.saldo != null) { <div><dt>Saldo</dt><dd>{{ f.saldo | currency: 'DOP' : 'RD$' }}</dd></div> }
+          </dl>
+          @if (f.mensaje_dgii) { <p class="note">DGII: {{ f.mensaje_dgii }}</p> }
+        </section>
+
+        <section class="card">
+          <h3 class="section-title">Ítems</h3>
+          @if (!f.items?.length) { <p class="muted">Esta factura no trae el detalle de ítems.</p> }
+          <ul class="items">
+            @for (it of f.items ?? []; track $index) {
+              <li>
+                <div>
+                  <strong>{{ it.descripcion }}</strong>
+                  <span class="muted">{{ it.cantidad }} × {{ it.precio_unitario | currency: 'DOP' : 'RD$' }}@if (it.tasa_itbis != null) { · ITBIS {{ it.tasa_itbis }}%}</span>
+                </div>
+                <span class="line-total">{{ (it.subtotal ?? it.cantidad * it.precio_unitario) | currency: 'DOP' : 'RD$' }}</span>
+              </li>
+            }
+          </ul>
+          <div class="totals">
+            <div><span>Subtotal</span><span>{{ f.subtotal | currency: 'DOP' : 'RD$' }}</span></div>
+            <div><span>ITBIS</span><span>{{ f.total_itbis | currency: 'DOP' : 'RD$' }}</span></div>
+            <div class="grand"><span>Total</span><span>{{ f.total | currency: 'DOP' : 'RD$' }}</span></div>
+          </div>
+        </section>
+
+        @if (ctrl.mapInvoices().length) {
+          <section class="card map-box">
+            <h3 class="section-title">Ubicación</h3>
+            <app-invoice-map [invoices]="ctrl.mapInvoices()" />
+          </section>
+        }
+
+        <section class="card">
+          <h3 class="section-title">Documento</h3>
+          <div class="doc-actions">
+            <button type="button" class="btn btn-primary btn-block" (click)="ctrl.openPdf()" [disabled]="ctrl.busy() !== null">
+              <app-icon name="file" /> {{ ctrl.busy() === 'pdf' ? 'Abriendo PDF…' : 'Abrir PDF' }}
+            </button>
+            <button type="button" class="btn btn-outline btn-block" (click)="ctrl.createLink()" [disabled]="ctrl.busy() !== null">
+              <app-icon name="share" /> {{ ctrl.busy() === 'share' ? 'Creando enlace…' : 'Compartir' }}
+            </button>
+          </div>
+          @if (ctrl.shareInfo(); as s) {
+            <div class="share-box">
+              <p class="muted">Enlace válido por {{ s.horas }} horas</p>
+              <input class="field" readonly [value]="s.url" aria-label="Enlace para compartir" />
+              <div class="row-actions">
+                <button type="button" class="btn btn-outline" (click)="ctrl.copyLink()"><app-icon name="copy" /> Copiar enlace</button>
+                <button type="button" class="btn btn-primary" (click)="ctrl.openWhatsapp()"><app-icon name="chat" /> WhatsApp</button>
+              </div>
+            </div>
+          }
+        </section>
+
+        <section class="card">
+          <h3 class="section-title">Evidencias ({{ ctrl.adjuntos().length }}/5)</h3>
+          @if (!ctrl.adjuntos().length) { <p class="muted" style="margin-bottom: 16px">Aún no hay fotos ni firmas adjuntas.</p> }
+          <ul class="adj-list">
+            @for (a of ctrl.adjuntos(); track a.id) {
+              <li class="adj">
+                @if (a.mime?.startsWith('image/')) { <img [src]="abs(a.url)" [alt]="categoriaLabel(a.categoria)" loading="lazy" /> }
+                <div class="adj-info">
+                  <strong>{{ categoriaLabel(a.categoria) }}</strong>
+                  @if (a.descripcion) { <span>{{ a.descripcion }}</span> }
+                </div>
+                <div class="adj-actions">
+                  @if (ctrl.pendingDelete() === a.id) {
+                    <button type="button" class="btn btn-outline" (click)="ctrl.cancelDelete()">Cancelar</button>
+                    <button type="button" class="btn btn-primary" (click)="ctrl.removeAttachment(a)" [disabled]="ctrl.busy() !== null">Eliminar</button>
+                  } @else {
+                    <button type="button" class="icon-btn" (click)="ctrl.removeAttachment(a)" [attr.aria-label]="'Eliminar ' + categoriaLabel(a.categoria)">
+                      <app-icon name="trash" />
+                    </button>
+                  }
+                </div>
+              </li>
+            }
+          </ul>
+
+          <div class="attach">
+            <label class="field-label">Tipo de evidencia
+              <select #categoria class="field">
+                <option value="foto">Foto</option>
+                <option value="recibo">Recibo</option>
+                <option value="otro">Otro</option>
+              </select>
+            </label>
+            <label class="field-label">Descripción (opcional)
+              <input #descripcion class="field" type="text" maxlength="120" placeholder="Ej.: Entrega en sucursal" />
+            </label>
+            <input #fileInput type="file" accept="image/*" hidden (change)="onFile($event, categoria.value, descripcion.value)" />
+            <div class="row-actions">
+              <button type="button" class="btn btn-primary" (click)="fileInput.click()" [disabled]="!ctrl.canAttach() || ctrl.busy() !== null">
+                <app-icon name="camera" /> {{ ctrl.busy() === 'upload' ? 'Subiendo…' : 'Agregar foto' }}
+              </button>
+              <button type="button" class="btn btn-outline" (click)="ctrl.toggleSignature()" [disabled]="!ctrl.canAttach() || ctrl.busy() !== null">
+                <app-icon name="pen" /> Firma del cliente
+              </button>
+            </div>
+            @if (!ctrl.canAttach()) { <p class="muted">Llegaste al máximo de 5 adjuntos. Elimina uno para agregar otro.</p> }
+            @if (ctrl.showSignature()) { <app-signature-pad (saved)="ctrl.addSignature($event)" /> }
+          </div>
+        </section>
+
+        @if (f.notas_relacionadas?.length) {
+          <section class="card">
+            <h3 class="section-title">Notas relacionadas</h3>
+            <ul class="notes">
+              @for (n of f.notas_relacionadas ?? []; track n.id) {
+                <li><span>{{ n.ncf }}</span><strong>{{ n.total | currency: 'DOP' : 'RD$' }}</strong></li>
+              }
+            </ul>
+          </section>
+        }
+      }
+    }
+  }
+</main>

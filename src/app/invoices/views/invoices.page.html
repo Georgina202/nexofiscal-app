@@ -1,0 +1,84 @@
+<header class="bar">
+  <a class="bar-link" routerLink="/dashboard"><app-icon name="chevron-left" /> Inicio</a>
+  <h1 class="bar-title">Facturas</h1>
+  <button type="button" class="bar-btn" (click)="ctrl.load()" [disabled]="ctrl.cooldown.remaining() > 0" aria-label="Actualizar lista">
+    <app-icon name="refresh" />
+  </button>
+</header>
+
+<main class="page">
+  <div class="search">
+    <app-icon name="search" />
+    <input class="field" type="search" placeholder="Buscar por e-NCF, cliente o fecha"
+           aria-label="Buscar facturas" [value]="ctrl.search()" (input)="onSearch($event)" />
+  </div>
+
+  <select class="field" aria-label="Filtrar por estado" (change)="onEstado($event)">
+    @for (e of estados; track e.value) {
+      <option [value]="e.value" [selected]="e.value === ctrl.estado()">{{ e.label }}</option>
+    }
+  </select>
+
+  <section class="card map-card">
+    <app-invoice-map [invoices]="ctrl.withLocation()" [selectedId]="ctrl.selectedId()" (invoiceSelected)="ctrl.select($event)" />
+  </section>
+
+  @if (ctrl.errorMessage()) {
+    <p class="alert" role="alert">
+      {{ ctrl.errorMessage() }}
+      @if (ctrl.cooldown.remaining() > 0) { Podrás reintentar en {{ ctrl.cooldown.remaining() }} s. }
+    </p>
+  }
+
+  @switch (ctrl.status()) {
+    @case ('loading') {
+      <div class="state" role="status"><span class="spinner"></span><span>Cargando facturas…</span></div>
+    }
+    @case ('session') {
+      <div class="state">
+        <p>Inicia sesión para ver tus facturas.</p>
+        <a class="btn btn-primary" routerLink="/auth">Ir a acceso</a>
+      </div>
+    }
+    @case ('error') {
+      <div class="state">
+        <button type="button" class="btn btn-primary" (click)="ctrl.load()" [disabled]="ctrl.cooldown.remaining() > 0">Reintentar</button>
+      </div>
+    }
+    @case ('ready') {
+      <p class="muted summary">
+        <span>{{ ctrl.filtered().length }} {{ ctrl.filtered().length === 1 ? 'factura' : 'facturas' }}</span>
+        <span>Cargadas {{ ctrl.invoices().length }} de {{ ctrl.total() }}</span>
+      </p>
+
+      @if (!ctrl.invoices().length) {
+        <div class="state">Todavía no has emitido facturas.</div>
+      } @else if (!ctrl.filtered().length) {
+        <div class="state">No hay facturas que coincidan con la búsqueda.</div>
+      }
+
+      @for (f of ctrl.filtered(); track f.id) {
+        <article class="card inv-card" [class.selected]="f.id === ctrl.selectedId()" (click)="ctrl.select(f.id)">
+          <div class="row">
+            <strong class="ncf">{{ f.ncf }}</strong>
+            <span class="chip" [class]="f.estado_dgii">{{ estadoLabel(f.estado_dgii) }}</span>
+          </div>
+          <p class="muted">{{ f.tipo_nombre }} · {{ f.fecha_emision | date: 'dd/MM/yyyy' }}</p>
+          <p class="receptor">{{ f.receptor?.razon_social || 'Consumidor final' }}</p>
+          <p class="amount">{{ f.total | currency: 'DOP' : 'RD$' }}</p>
+          @if (f.referencia) { <p class="muted">Referencia: {{ f.referencia.ncf }}</p> }
+          <a class="btn btn-outline btn-block" [routerLink]="['/invoices', f.id]" (click)="$event.stopPropagation()">
+            Ver detalle <app-icon name="chevron-right" />
+          </a>
+        </article>
+      }
+
+      @if (ctrl.hasMore()) {
+        <button type="button" class="btn btn-outline btn-block" (click)="ctrl.load(false)"
+                [disabled]="ctrl.loadingMore() || ctrl.cooldown.remaining() > 0">
+          {{ ctrl.loadingMore() ? 'Cargando…' : 'Cargar más facturas' }}
+        </button>
+      }
+    }
+  }
+</main>
