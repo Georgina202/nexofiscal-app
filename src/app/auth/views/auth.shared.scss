@@ -1,0 +1,123 @@
+@use './auth-theme' as theme;
+
+:host {
+  --auth-navy: var(--nf-navy, #{theme.$navy});
+  --auth-bg: var(--nf-bg, #{theme.$bg});
+  --auth-surface: var(--nf-surface, #{theme.$surface});
+  --auth-text: var(--nf-text, #{theme.$text});
+  --auth-text-muted: var(--nf-text-muted, #{theme.$text-muted});
+  --auth-red: var(--nf-red, #{theme.$red});
+  --auth-border: var(--nf-border, #{theme.$border});
+  --auth-font-title: var(--nf-font-title, 1.5rem);
+  --auth-font-subtitle: var(--nf-font-subtitle, 1.125rem);
+  --auth-font-small: var(--nf-font-small, .875rem);
+  --auth-space-sm: var(--nf-space-sm, .5rem);
+  --auth-space-md: var(--nf-space-md, 1rem);
+  --auth-space-lg: var(--nf-space-lg, 1.5rem);
+  --auth-radius: var(--nf-radius, .75rem);
+  --auth-touch: var(--nf-touch, 3rem);
+  font-family: var(--ion-font-family, Inter, system-ui, sans-serif);
+}
+
+ion-content {
+  --background: var(--auth-bg);
+  --color: var(--auth-text);
+  --padding-top: var(--auth-space-lg);
+  --padding-bottom: var(--auth-space-lg);
+  --padding-start: var(--auth-space-md);
+  --padding-end: var(--auth-space-md);
+}
+
+ion-toolbar {
+  --background: var(--auth-navy);
+  --color: var(--auth-surface);
+}
+
+h1 {
+  margin: 0 0 var(--auth-space-sm);
+  font-size: var(--auth-font-title);
+  font-weight: 600;
+}
+
+h2 {
+  margin: 0 0 var(--auth-space-md);
+  font-size: var(--auth-font-subtitle);
+  font-weight: 600;
+}
+
+.intro {
+  margin: 0 0 var(--auth-space-lg);
+  color: var(--auth-text-muted);
+}
+
+form,
+.card {
+  display: grid;
+  gap: var(--auth-space-md);
+  max-width: 32rem;
+  margin: 0 auto var(--auth-space-lg);
+  padding: var(--auth-space-md);
+  border: 1px solid var(--auth-border);
+  border-radius: var(--auth-radius);
+  background: var(--auth-surface);
+}
+
+ion-input {
+  --background: var(--auth-surface);
+  --border-color: var(--auth-border);
+  --border-radius: var(--auth-radius);
+  --highlight-color-focused: var(--auth-navy);
+  --highlight-color-valid: var(--auth-navy);
+  --highlight-color-invalid: var(--auth-red);
+}
+
+ion-button {
+  min-height: var(--auth-touch);
+  margin: 0;
+  text-transform: none;
+  --border-radius: var(--auth-radius);
+}
+
+ion-input-password-toggle {
+  --color: var(--auth-text-muted);
+}
+
+ion-button:not([fill]) {
+  --background: var(--auth-navy);
+  --color: var(--auth-surface);
+}
+
+ion-button[fill='outline'] {
+  --border-color: var(--auth-navy);
+  --color: var(--auth-navy);
+}
+
+ion-button[fill='clear'] {
+  --color: var(--auth-navy);
+}
+
+ion-spinner {
+  width: 1.25rem;
+  height: 1.25rem;
+  margin-inline-end: var(--auth-space-sm);
+}
+
+.alert {
+  margin: 0;
+  padding: var(--auth-space-sm) var(--auth-space-md);
+  border: 1px solid var(--auth-red);
+  border-radius: var(--auth-radius);
+  color: var(--auth-red);
+}
+
+.status {
+  margin: 0;
+  color: var(--auth-text-muted);
+  font-size: var(--auth-font-small);
+}
+
+.links {
+  display: grid;
+  max-width: 32rem;
+  margin: 0 auto;
+}

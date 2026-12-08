@@ -1,0 +1,41 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start"><ion-back-button defaultHref="/auth/login" text="" aria-label="Volver" /></ion-buttons>
+    <ion-title>Recuperar acceso</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  @let envio = controller.envio;
+  @if (controller.claveTemporal(); as clave) {
+    <section class="card" aria-labelledby="temporal-title">
+      <h1 id="temporal-title">Clave temporal</h1>
+      <p class="status">Úsala para iniciar sesión. Vence en 1 hora y solo sirve una vez. Después deberás crear una contraseña nueva.</p>
+      <output class="temporal" aria-live="polite">{{ clave }}</output>
+      <ion-button expand="block" routerLink="/auth/login" [queryParams]="{ correo: controller.form.controls.correo.value }">
+        Iniciar sesión
+      </ion-button>
+    </section>
+  } @else {
+    <form [formGroup]="controller.form" (ngSubmit)="controller.recuperar()" novalidate>
+      <div>
+        <h1>Recuperar acceso</h1>
+        <p class="status">Te daremos una clave temporal para entrar.</p>
+      </div>
+
+      <ion-input formControlName="correo" label="Correo de tu cuenta" labelPlacement="stacked" fill="outline" type="email"
+        autocomplete="email" errorText="Escribe un correo válido." />
+
+      @if (envio.error(); as error) {
+        <p class="alert" role="alert">{{ error }}</p>
+      }
+      @if (envio.esperando()) {
+        <p class="status" role="status">Demasiadas solicitudes. Espera unos segundos.</p>
+      }
+
+      <ion-button type="submit" expand="block" [disabled]="envio.enviando() || envio.esperando()">
+        @if (envio.enviando()) { <ion-spinner aria-hidden="true" /> Generando… } @else { Generar clave temporal }
+      </ion-button>
+    </form>
+  }
+</ion-content>
