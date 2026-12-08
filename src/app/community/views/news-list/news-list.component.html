@@ -1,0 +1,65 @@
+<div class="section-heading">
+  <div>
+    <h2>Últimas noticias</h2>
+    <p class="section-kicker">Actualidad sobre facturación electrónica</p>
+  </div>
+</div>
+
+@if (controller.loading() && controller.news().length === 0) {
+  @for (item of [1, 2, 3]; track item) {
+    <div class="community-card skeleton-card" aria-hidden="true">
+      <ion-skeleton-text class="skeleton-image" animated />
+      <div class="skeleton-copy">
+        <ion-skeleton-text animated style="width: 42%" />
+        <ion-skeleton-text animated style="width: 88%" />
+        <ion-skeleton-text animated style="width: 68%" />
+      </div>
+    </div>
+  }
+} @else if (controller.error()) {
+  <app-community-state
+    tone="error"
+    [icon]="isSessionError() ? 'lock-closed-outline' : 'cloud-offline-outline'"
+    [title]="isSessionError() ? 'Sesión no disponible' : 'No pudimos cargar el contenido'"
+    [message]="isSessionError() ? 'Inicia sesión nuevamente para continuar.' : controller.error()!"
+    [actionLabel]="isSessionError() ? 'Iniciar sesión' : 'Reintentar'"
+    [actionLink]="isSessionError() ? '/auth/login' : null"
+    [actionQueryParams]="isSessionError() ? { returnUrl: '/community/news' } : null"
+    (action)="controller.load(true)"
+  />
+} @else if (controller.empty()) {
+  <app-community-state
+    icon="newspaper-outline"
+    title="No hay noticias disponibles"
+    message="Cuando se publique nuevo contenido aparecerá en esta sección."
+  />
+} @else {
+  @for (article of controller.news(); track article.id) {
+    <ion-card class="community-card news-card">
+      <a class="card-link" [routerLink]="['/community/news', article.id]">
+        @if (article.imagen && !brokenImages.has(article.id)) {
+          <img class="card-image" [src]="article.imagen" [alt]="article.titulo" loading="lazy"
+            (error)="markImageBroken(article.id)" />
+        } @else {
+          <div class="image-placeholder" aria-hidden="true"><ion-icon name="image-outline" /></div>
+        }
+        <div class="card-copy">
+          <h3 class="card-title">{{ article.titulo }}</h3>
+          @if (article.fecha) {
+            <div class="card-meta">
+              <span class="meta-item"><ion-icon name="calendar-clear-outline" />{{ article.fecha | date:'mediumDate' }}</span>
+            </div>
+          }
+          @if (article.descripcion) { <p class="card-summary">{{ article.descripcion }}</p> }
+        </div>
+        <ion-icon class="navigation-icon" name="chevron-forward-outline" aria-hidden="true" />
+      </a>
+    </ion-card>
+  }
+  @if (controller.hasMore()) {
+    <ion-button class="secondary-button load-more-button" expand="block" fill="outline"
+      [disabled]="controller.loading()" (click)="controller.loadMore()">
+      {{ controller.loading() ? 'Cargando…' : 'Cargar más noticias' }}
+    </ion-button>
+  }
+}
