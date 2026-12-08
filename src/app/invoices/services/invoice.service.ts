@@ -60,10 +60,17 @@ export class InvoiceService {
   }
 
   /** GET /facturas/{id}/pdf: respuesta binaria, por eso va con HttpClient directo (mismo contexto de sesión). */
-  pdf(id: string): Promise<Blob> {
-    return firstValueFrom(
-      this.http.get(`${COURSE_API_URL}/facturas/${encodeURIComponent(id)}/pdf`, { responseType: 'blob' }),
+  async pdf(id: string): Promise<Blob> {
+    const pdf = await firstValueFrom(
+      this.http.get(`${COURSE_API_URL}/facturas/${encodeURIComponent(id)}/pdf`, {
+        responseType: 'blob',
+        timeout: 15_000,
+      }),
     );
+    if (await pdf.slice(0, 5).text() !== '%PDF-') {
+      throw new Error('La API no devolvió un PDF válido.');
+    }
+    return pdf;
   }
 
   /** POST /facturas/{id}/compartir: link público temporal del PDF (1 a 168 horas). */

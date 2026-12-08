@@ -19,10 +19,6 @@
     }
   </select>
 
-  <section class="card map-card">
-    <app-invoice-map [invoices]="ctrl.withLocation()" [selectedId]="ctrl.selectedId()" (invoiceSelected)="ctrl.select($event)" />
-  </section>
-
   @if (ctrl.errorMessage()) {
     <p class="alert" role="alert">
       {{ ctrl.errorMessage() }}
@@ -46,6 +42,15 @@
       </div>
     }
     @case ('ready') {
+      <section class="card map-card">
+        @if (ctrl.hasMore()) {
+          <p class="muted">Mapa parcial. Carga más facturas para ver ubicaciones de otras páginas.</p>
+        }
+        <app-invoice-map [invoices]="ctrl.withLocation()" [selectedId]="ctrl.selectedId()" (invoiceSelected)="ctrl.select($event)" />
+      </section>
+      @if (ctrl.hasMore()) {
+        <p class="muted">La búsqueda y el filtro se aplican a las facturas cargadas.</p>
+      }
       <p class="muted summary">
         <span>{{ ctrl.filtered().length }} {{ ctrl.filtered().length === 1 ? 'factura' : 'facturas' }}</span>
         <span>Cargadas {{ ctrl.invoices().length }} de {{ ctrl.total() }}</span>
@@ -54,7 +59,7 @@
       @if (!ctrl.invoices().length) {
         <div class="state">Todavía no has emitido facturas.</div>
       } @else if (!ctrl.filtered().length) {
-        <div class="state">No hay facturas que coincidan con la búsqueda.</div>
+        <div class="state">{{ ctrl.hasMore() ? 'No hay coincidencias entre las facturas cargadas.' : 'No hay facturas que coincidan con la búsqueda.' }}</div>
       }
 
       @for (f of ctrl.filtered(); track f.id) {
