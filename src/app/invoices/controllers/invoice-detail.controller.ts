@@ -1,6 +1,8 @@
 import { DestroyRef, Injectable, computed, inject, signal } from '@angular/core';
 import { Browser } from '@capacitor/browser';
 import { Capacitor } from '@capacitor/core';
+import { FileViewer } from '@capacitor/file-viewer';
+import { Directory, Filesystem } from '@capacitor/filesystem';
 import { COURSE_CREDENTIALS } from '../../shared/http/course-api.config';
 import { Adjunto, CategoriaAdjunto, CompartirResponse, Factura, MAX_ADJUNTOS } from '../models/invoice.model';
 import { Cooldown } from '../services/cooldown';
@@ -59,26 +61,61 @@ export class InvoiceDetailController {
     }
   }
 
-  /** Abre el PDF. En el navegador usa GET /facturas/{id}/pdf; en Android, un enlace temporal del mismo PDF. */
+  /** Descarga el PDF con la sesión y lo abre en el visor del dispositivo. */
   async openPdf(): Promise<void> {
     const f = this.factura();
     if (!f || this.begin('pdf')) return;
+
+    let preview: Window | null = null;
     try {
-      if (USE_MOCK || Capacitor.isNativePlatform()) {
-        // El WebView de Android no muestra PDF desde un blob: se abre el enlace público temporal.
-        const link = await this.service.share(f.id, 1);
-        await Browser.open({ url: link.url });
-      } else {
-        const blob = await this.service.pdf(f.id);
-        const url = URL.createObjectURL(blob);
-        window.open(url, '_blank');
+      if (USE_MOCK) {
+        throw new Error('La factura de ejemplo no tiene un PDF disponible.');
+      }
+
+      const native = Capacitor.isNativePlatform();
+      if (!native) {
+        preview = window.open('about:blank', '_blank');
+        if (!preview) throw new Error('Permite las ventanas emergentes para abrir el PDF.');
+        preview.opener = null;
+      }
+
+      const pdf = await this.service.pdf(f.id);
+      if (native) {
+        const data = await this.encodePdf(pdf);
+        const path = `facturas/${crypto.randomUUID()}.pdf`;
+        const { uri } = await Filesystem.writeFile({ directory: Directory.Cache, path, data, recursive: true });
+        try {
+          await FileViewer.openDocumentFromLocalPath({ path: uri });
+        } catch (error) {
+          await Filesystem.deleteFile({ directory: Directory.Cache, path }).catch(() => undefined);
+          throw error;
+        }
+      } else if (preview && !preview.closed) {
+        const url = URL.createObjectURL(pdf);
+        preview.location.replace(url);
         setTimeout(() => URL.revokeObjectURL(url), 60_000);
       }
     } catch (e) {
+      preview?.close();
       this.fail(e, 'No se pudo abrir el PDF.');
     } finally {
       this.busy.set(null);
     }
+  }
+
+  private encodePdf(pdf: Blob): Promise<string> {
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = () => {
+        if (typeof reader.result === 'string') {
+          resolve(reader.result.slice(reader.result.indexOf(',') + 1));
+        } else {
+          reject(new Error('No se pudo leer el PDF.'));
+        }
+      };
+      reader.onerror = () => reject(new Error('No se pudo leer el PDF.'));
+      reader.readAsDataURL(pdf);
+    });
   }
 
   /** POST /facturas/{id}/compartir: crea el enlace (24 h) y lo deja listo para copiar o enviar por WhatsApp. */
