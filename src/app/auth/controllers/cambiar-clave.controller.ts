@@ -3,6 +3,7 @@ import { FormBuilder, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
 import { ToastController } from '@ionic/angular';
 import { AuthService } from '../services/auth.service';
+import { destinoSeguro } from '../services/return-url';
 import { SessionStore } from '../services/session.store';
 import { CLAVE_NUEVA, igualA } from './validadores';
 import { EstadoEnvio } from './envio';
@@ -16,6 +17,7 @@ export class CambiarClaveController {
 
   /** Con clave temporal el cambio es obligatorio y la API no exige la contraseña actual. */
   readonly obligatorio = signal(false);
+  private regreso: string | null = null;
   readonly envio = new EstadoEnvio(inject(DestroyRef));
   readonly form = inject(FormBuilder).nonNullable.group({
     actual: [''],
@@ -30,6 +32,7 @@ export class CambiarClaveController {
   preparar(): void {
     const obligatorio = this.session.debeCambiarClave();
     this.obligatorio.set(obligatorio);
+    this.regreso = this.router.parseUrl(this.router.url).queryParamMap.get('returnUrl');
     this.form.reset();
     this.form.controls.actual.setValidators(obligatorio ? [] : [Validators.required]);
     this.form.controls.actual.updateValueAndValidity();
@@ -44,7 +47,7 @@ export class CambiarClaveController {
       this.form.reset();
       const aviso = await this.toast.create({ message: mensaje, color: 'success', duration: 2500 });
       await aviso.present();
-      void this.router.navigateByUrl(obligatorio ? '/dashboard' : '/auth/profile', { replaceUrl: true });
+      void this.router.navigateByUrl(obligatorio ? destinoSeguro(this.regreso) : '/auth/profile', { replaceUrl: true });
     });
   }
 }
