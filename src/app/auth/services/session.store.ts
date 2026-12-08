@@ -3,7 +3,8 @@ import { Router } from '@angular/router';
 import { CourseCredentials } from '../../shared/http/course-api.config';
 import { Sesion, Usuario } from '../models/usuario';
 
-const CLAVE_MATRICULA = 'nexofiscal.matricula';
+/** Matrícula del capitán del equipo (registrada en el foro). La API la exige antes del login. */
+export const MATRICULA_CAPITAN = '20209349';
 const CLAVE_SESION = 'nexofiscal.sesion';
 
 function leer<T>(clave: string): T | null {
@@ -30,17 +31,15 @@ function sesionVigente(sesion: Sesion | null): Sesion | null {
 @Injectable({ providedIn: 'root' })
 export class SessionStore implements CourseCredentials {
   private readonly router = inject(Router);
-  private readonly matriculaGuardada = signal<string | null>(leer<string>(CLAVE_MATRICULA));
   private readonly sesionActual = signal<Sesion | null>(sesionVigente(leer<Sesion>(CLAVE_SESION)));
 
-  readonly matricula = this.matriculaGuardada.asReadonly();
   readonly sesion = this.sesionActual.asReadonly();
   readonly usuario = computed(() => this.sesionActual()?.usuario ?? null);
   readonly activa = computed(() => this.sesionActual() !== null);
   readonly debeCambiarClave = computed(() => this.sesionActual()?.debeCambiarClave ?? false);
 
-  get captainMatricula(): string | null {
-    return this.matriculaGuardada();
+  get captainMatricula(): string {
+    return MATRICULA_CAPITAN;
   }
 
   get sessionToken(): string | null {
@@ -49,11 +48,6 @@ export class SessionStore implements CourseCredentials {
       this.cerrar();
     }
     return sesion?.token ?? null;
-  }
-
-  guardarMatricula(matricula: string): void {
-    this.matriculaGuardada.set(matricula);
-    localStorage.setItem(CLAVE_MATRICULA, JSON.stringify(matricula));
   }
 
   iniciar(sesion: Sesion): void {

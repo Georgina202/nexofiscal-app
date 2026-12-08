@@ -1,6 +1,5 @@
 import { AbstractControl, ValidationErrors, ValidatorFn, Validators } from '@angular/forms';
 
-export const MATRICULA = [Validators.required, Validators.pattern(/^\d{7,10}$/)];
 export const CORREO = [Validators.required, Validators.email];
 export const CLAVE_NUEVA = [Validators.required, Validators.minLength(6)];
 
