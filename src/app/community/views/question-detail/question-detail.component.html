@@ -1,0 +1,114 @@
+<ion-header class="community-header">
+  <ion-toolbar>
+    <ion-buttons slot="start"><ion-back-button defaultHref="/community/forum" text="" /></ion-buttons>
+    <ion-title class="detail-title">Pregunta</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <ion-refresher slot="fixed" (ionRefresh)="refresh($event)">
+    <ion-refresher-content pullingText="Desliza para actualizar" refreshingSpinner="crescent" />
+  </ion-refresher>
+  <main class="community-container detail-container">
+    @if (controller.loadingDetail()) {
+      <div class="question-card" aria-hidden="true">
+        <div class="question-body">
+          <ion-skeleton-text animated style="width: 38%" />
+          <ion-skeleton-text animated style="width: 84%" />
+          <ion-skeleton-text animated style="width: 94%" />
+          <ion-skeleton-text animated style="width: 72%" />
+        </div>
+      </div>
+    } @else if (controller.detailError() || !controller.selected()) {
+      <app-community-state
+        tone="error"
+        [icon]="isSessionError() ? 'lock-closed-outline' : 'alert-circle-outline'"
+        [title]="isSessionError() ? 'Sesión no disponible' : 'No pudimos abrir la pregunta'"
+        [message]="isSessionError() ? 'Inicia sesión nuevamente para continuar.' : (controller.detailError() || 'La pregunta solicitada no está disponible.')"
+        [actionLabel]="isSessionError() ? 'Iniciar sesión' : (id ? 'Reintentar' : null)"
+        [actionLink]="isSessionError() ? '/auth/login' : null"
+        [actionQueryParams]="isSessionError() ? { returnUrl: '/community/forum/' + id } : null"
+        (action)="controller.loadDetail(id)"
+      />
+    } @else if (controller.selected(); as question) {
+      <article class="question-card">
+        <div class="question-body">
+          <div class="author-row">
+            <span class="avatar" aria-hidden="true">
+              @if (question.autor) { {{ question.autor.charAt(0).toLocaleUpperCase() }} }
+              @else { <ion-icon name="person-outline" /> }
+            </span>
+            <div class="author-copy">
+              <span class="author-name">{{ question.autor || 'Comunidad NexoFiscal' }}</span>
+              @if (question.creado) { <span class="author-date">{{ question.creado | date:'medium' }}</span> }
+            </div>
+          </div>
+          <h1>{{ question.titulo }}</h1>
+          <p class="question-content">{{ question.contenido }}</p>
+        </div>
+      </article>
+
+      <div class="answers-heading">
+        <h2 class="answers-title">Respuestas</h2>
+        <span class="answer-count">{{ question.respuestas?.length ?? 0 }}</span>
+      </div>
+      @if (!question.respuestas?.length) {
+        <app-community-state
+          icon="chatbubbles-outline"
+          title="Aún no hay respuestas"
+          message="Puedes ser la primera persona en responder."
+        />
+      } @else {
+        @for (answer of question.respuestas; track answer.id) {
+          <article class="answer-card">
+            <div class="author-row">
+              <span class="avatar" aria-hidden="true">
+                @if (answer.autor) { {{ answer.autor.charAt(0).toLocaleUpperCase() }} }
+                @else { <ion-icon name="person-outline" /> }
+              </span>
+              <div class="author-copy">
+                <strong class="author-name">{{ answer.autor || 'Comunidad NexoFiscal' }}</strong>
+                @if (answer.creado) { <span class="author-date">{{ answer.creado | date:'medium' }}</span> }
+              </div>
+            </div>
+            <p class="answer-content">{{ answer.contenido }}</p>
+          </article>
+        }
+      }
+
+      <form class="form-card reply-form" [formGroup]="answerForm" (ngSubmit)="submitAnswer()" novalidate>
+        <div class="form-intro">
+          <h2 class="answers-title">Escribe una respuesta</h2>
+          <p>Comparte una respuesta clara y útil.</p>
+        </div>
+        <ion-textarea class="form-field" fill="outline" label="Respuesta" labelPlacement="stacked"
+          formControlName="contenido" [autoGrow]="true" [rows]="4" />
+        @if (answerForm.controls.contenido.touched && answerForm.controls.contenido.invalid) {
+          <span class="field-error">Escribe una respuesta antes de publicarla.</span>
+        }
+        @if (controller.publishError()) {
+          @if (isPublishSessionError()) {
+            <app-community-state
+              tone="error"
+              icon="lock-closed-outline"
+              title="Sesión no disponible"
+              message="Inicia sesión nuevamente para publicar tu respuesta."
+              actionLabel="Iniciar sesión"
+              actionLink="/auth/login"
+              [actionQueryParams]="{ returnUrl: '/community/forum/' + id }"
+            />
+          } @else {
+            <p class="form-error" role="alert">{{ controller.publishError() }}</p>
+          }
+        }
+        <ion-button class="primary-button" expand="block" type="submit"
+          [disabled]="answerForm.invalid || controller.publishing()">
+          @if (controller.publishing()) { <ion-spinner name="crescent" /> } @else { Publicar respuesta }
+        </ion-button>
+      </form>
+    }
+  </main>
+
+  <ion-toast [isOpen]="showSuccess" message="Respuesta publicada correctamente."
+    [duration]="2200" position="bottom" (didDismiss)="showSuccess = false" />
+</ion-content>
