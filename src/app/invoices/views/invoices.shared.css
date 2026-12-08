@@ -1,0 +1,113 @@
+/*
+ * Estilos comunes del módulo de facturas. Siguen la Guía de diseño de NexoFiscal:
+ * paleta, Inter, márgenes de 16 px, bordes de 12 px, botones de 48 px, sombras discretas, sin gradientes.
+ * Cuando exista src/theme/variables.scss, apunta estas variables a las del tema compartido.
+ */
+:host {
+  --c-navy: #10243A;
+  --c-green: #397B61;
+  --c-bg: #F4F6F9;
+  --c-card: #FFFFFF;
+  --c-text: #182230;
+  --c-muted: #64748B;
+  --c-red: #B54444;
+  --c-orange: #B77926;
+  --c-border: #DDE3EA;
+  --radius: 12px;
+  --gap: 16px;
+
+  display: block;
+  position: fixed;
+  inset: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: var(--c-bg);
+  color: var(--c-text);
+  font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  font-size: 15px;
+  line-height: 1.45;
+}
+
+/* ---------- Encabezado (azul marino) ---------- */
+.bar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: calc(56px + env(safe-area-inset-top, 0px));
+  padding: env(safe-area-inset-top, 0px) 8px 0;
+  background: var(--c-navy);
+  color: #fff;
+}
+.bar-title { margin: 0; font-size: 18px; font-weight: 600; text-align: center; flex: 1; }
+.bar-link, .bar-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 2px;
+  min-width: 48px; min-height: 48px; padding: 0 8px; border: 0; border-radius: var(--radius);
+  background: transparent; color: #fff; font: inherit; font-size: 14px; font-weight: 500; text-decoration: none; cursor: pointer;
+}
+.bar-btn:disabled { opacity: 0.5; }
+.bar-link:focus-visible, .bar-btn:focus-visible { outline: 2px solid #fff; outline-offset: -2px; }
+
+/* ---------- Contenido ---------- */
+.page { display: flex; flex-direction: column; gap: var(--gap); padding: var(--gap); padding-bottom: 24px; max-width: 720px; margin: 0 auto; }
+.title { margin: 0; font-size: 24px; font-weight: 600; }
+.section-title { margin: 0 0 12px; font-size: 18px; font-weight: 600; }
+.muted { margin: 0; color: var(--c-muted); font-size: 14px; }
+
+.card {
+  background: var(--c-card);
+  border: 1px solid var(--c-border);
+  border-radius: var(--radius);
+  padding: var(--gap);
+  box-shadow: 0 1px 2px rgba(16, 36, 58, 0.06);
+}
+.card.selected { border-color: var(--c-navy); box-shadow: 0 0 0 1px var(--c-navy); }
+.row { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+.row-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+.row-actions > .btn { flex: 1 1 140px; }
+
+/* ---------- Botones y campos (altura mínima 48 px) ---------- */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  box-sizing: border-box; min-height: 48px; padding: 0 16px;
+  border: 1px solid transparent; border-radius: var(--radius);
+  font: inherit; font-size: 15px; font-weight: 600; text-decoration: none; cursor: pointer;
+}
+.btn-primary { background: var(--c-navy); color: #fff; }
+.btn-outline { background: var(--c-card); color: var(--c-navy); border-color: var(--c-border); }
+.btn-block { width: 100%; }
+.btn:disabled { opacity: 0.5; cursor: default; }
+.btn:focus-visible, .field:focus-visible, .icon-btn:focus-visible { outline: 2px solid var(--c-navy); outline-offset: 2px; }
+
+.field {
+  box-sizing: border-box; width: 100%; min-height: 48px; padding: 0 12px;
+  border: 1px solid var(--c-border); border-radius: var(--radius);
+  background: var(--c-card); color: var(--c-text); font: inherit; font-size: 16px;
+}
+.field-label { display: grid; gap: 6px; font-size: 14px; color: var(--c-muted); }
+.icon-btn {
+  display: inline-flex; align-items: center; justify-content: center; min-width: 48px; min-height: 48px;
+  border: 0; border-radius: var(--radius); background: transparent; color: var(--c-muted); cursor: pointer;
+}
+
+/* ---------- Estados (chips) ---------- */
+.chip {
+  display: inline-flex; align-items: center; padding: 4px 10px; border-radius: 999px; white-space: nowrap;
+  font-size: 12px; font-weight: 600; background: rgba(100, 116, 139, 0.14); color: var(--c-muted);
+}
+.chip.aceptado { background: rgba(57, 123, 97, 0.14); color: #2C6049; }
+.chip.aceptado_obs { background: rgba(183, 121, 38, 0.16); color: #8A5A17; }
+.chip.enviado { background: rgba(16, 36, 58, 0.10); color: var(--c-navy); }
+.chip.rechazado { background: rgba(181, 68, 68, 0.12); color: #8F3434; }
+
+/* ---------- Mensajes: carga, error, vacío, aviso ---------- */
+.state { display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 24px 16px; text-align: center; color: var(--c-muted); }
+.spinner { width: 28px; height: 28px; border: 3px solid var(--c-border); border-top-color: var(--c-navy); border-radius: 50%; animation: spin 0.9s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.alert { margin: 0; padding: 12px 16px; border-radius: var(--radius); border: 1px solid var(--c-red); background: #fff; color: #8F3434; font-size: 14px; }
+.alert-warn { border-color: var(--c-orange); color: #8A5A17; }
+.notice { margin: 0; padding: 12px 16px; border-radius: var(--radius); border: 1px solid var(--c-green); background: #fff; color: #2C6049; font-size: 14px; }

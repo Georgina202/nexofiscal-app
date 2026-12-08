@@ -17,7 +17,8 @@
             "tsConfig": "tsconfig.app.json",
             "outputPath": "dist/nexofiscal-app",
             "styles": [
-              "src/global.css"
+              "src/global.css",
+              "node_modules/leaflet/dist/leaflet.css"
             ]
           },
           "configurations": {
