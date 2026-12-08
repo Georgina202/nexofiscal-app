@@ -19,6 +19,6 @@ export class LoginPage {
   ionViewWillEnter(): void {
     const parametros = this.router.parseUrl(this.router.url).queryParamMap;
     this.sesionExpirada.set(parametros.has('expirada'));
-    this.controller.preparar(parametros.get('correo'));
+    this.controller.preparar(parametros.get('correo'), parametros.get('returnUrl'));
   }
 }

@@ -2,6 +2,7 @@ import { DestroyRef, inject, Injectable } from '@angular/core';
 import { FormBuilder, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
 import { AuthService } from '../services/auth.service';
+import { conRegreso, destinoSeguro } from '../services/return-url';
 import { CORREO } from './validadores';
 import { EstadoEnvio } from './envio';
 
@@ -16,8 +17,12 @@ export class LoginController {
     clave: ['', Validators.required],
   });
 
+  /** Ruta interna a la que se vuelve tras el login (parámetro `returnUrl`). */
+  private regreso: string | null = null;
+
   /** Ionic reutiliza la página: al volver a mostrarla se limpia y se rellena lo conocido. */
-  preparar(correo: string | null): void {
+  preparar(correo: string | null, regreso: string | null): void {
+    this.regreso = regreso;
     this.form.reset({ correo: correo ?? this.form.controls.correo.value, clave: '' });
     this.envio.error.set(null);
   }
@@ -27,7 +32,11 @@ export class LoginController {
       const { correo, clave } = this.form.getRawValue();
       return this.auth.iniciarSesion(correo.trim(), clave);
     }, sesion => {
-      void this.router.navigateByUrl(sesion.debeCambiarClave ? '/auth/change-password' : '/dashboard', { replaceUrl: true });
+      if (sesion.debeCambiarClave) {
+        void this.router.navigate(['/auth/change-password'], { queryParams: conRegreso(this.regreso), replaceUrl: true });
+      } else {
+        void this.router.navigateByUrl(destinoSeguro(this.regreso), { replaceUrl: true });
+      }
     });
   }
 }
