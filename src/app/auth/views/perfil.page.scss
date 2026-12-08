@@ -1,0 +1,64 @@
+app-module-navigation {
+  display: block;
+  margin-bottom: var(--auth-space-lg);
+}
+
+.perfil {
+  justify-items: center;
+  text-align: center;
+}
+
+.avatar {
+  width: 7rem;
+  height: 7rem;
+  border: 1px solid var(--auth-border);
+  border-radius: 50%;
+  object-fit: cover;
+  color: var(--auth-text-muted);
+}
+
+.acciones-foto {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--auth-space-sm);
+  width: 100%;
+}
+
+.cargando {
+  display: flex;
+  align-items: center;
+}
+
+.datos {
+  display: grid;
+  gap: var(--auth-space-sm);
+  margin: 0;
+}
+
+.datos div {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--auth-space-md);
+  padding-bottom: var(--auth-space-sm);
+  border-bottom: 1px solid var(--auth-border);
+}
+
+.datos dt {
+  color: var(--auth-text-muted);
+  font-size: var(--auth-font-small);
+}
+
+.datos dd {
+  margin: 0;
+  text-align: end;
+  overflow-wrap: anywhere;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

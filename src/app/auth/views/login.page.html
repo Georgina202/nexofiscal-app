@@ -1,0 +1,42 @@
+<ion-header>
+  <ion-toolbar><ion-title>NexoFiscal</ion-title></ion-toolbar>
+</ion-header>
+
+<ion-content>
+  @let envio = controller.envio;
+  <form [formGroup]="controller.form" (ngSubmit)="controller.iniciarSesion()" novalidate>
+    <div>
+      <h1>Iniciar sesión</h1>
+      <p class="status">Accede con tu correo y contraseña.</p>
+    </div>
+
+    @if (sesionExpirada()) {
+      <p class="alert" role="alert">Tu sesión expiró. Inicia sesión de nuevo.</p>
+    }
+
+    <ion-input formControlName="matricula" label="Matrícula del capitán" labelPlacement="stacked" fill="outline"
+      inputmode="numeric" autocomplete="off" errorText="Escribe la matrícula del capitán (solo números)." />
+    <ion-input formControlName="correo" label="Correo" labelPlacement="stacked" fill="outline" type="email"
+      autocomplete="email" errorText="Escribe un correo válido." />
+    <ion-input formControlName="clave" label="Contraseña" labelPlacement="stacked" fill="outline" type="password"
+      autocomplete="current-password" errorText="Escribe tu contraseña.">
+      <ion-input-password-toggle slot="end" />
+    </ion-input>
+
+    @if (envio.error(); as error) {
+      <p class="alert" role="alert">{{ error }}</p>
+    }
+    @if (envio.esperando()) {
+      <p class="status" role="status">Demasiadas solicitudes. Espera unos segundos.</p>
+    }
+
+    <ion-button type="submit" expand="block" [disabled]="envio.enviando() || envio.esperando()">
+      @if (envio.enviando()) { <ion-spinner aria-hidden="true" /> Entrando… } @else { Iniciar sesión }
+    </ion-button>
+  </form>
+
+  <nav class="links" aria-label="Opciones de acceso">
+    <ion-button fill="clear" routerLink="/auth/recover">¿Olvidaste tu contraseña?</ion-button>
+    <ion-button fill="clear" routerLink="/auth/register">Crear una cuenta</ion-button>
+  </nav>
+</ion-content>
