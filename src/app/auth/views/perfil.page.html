@@ -1,0 +1,86 @@
+<ion-header>
+  <ion-toolbar><ion-title>Mi perfil</ion-title></ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <app-module-navigation />
+
+  @let estado = controller.estado();
+  @switch (estado.kind) {
+    @case ('loading') {
+      <p class="status cargando" role="status"><ion-spinner aria-hidden="true" /> Cargando perfil…</p>
+    }
+    @case ('error') {
+      <section class="card">
+        <p class="alert" role="alert">{{ estado.message }}</p>
+        <ion-button expand="block" (click)="controller.cargar()">Reintentar</ion-button>
+      </section>
+    }
+    @case ('ready') {
+      @let usuario = estado.perfil.usuario;
+      @let foto = controller.foto;
+
+      <section class="card perfil" aria-labelledby="foto-title">
+        <h2 id="foto-title" class="sr-only">Foto de perfil</h2>
+        @if (usuario.foto_url) {
+          <img class="avatar" [src]="usuario.foto_url" alt="Foto de perfil de {{ usuario.nombre }}" />
+        } @else {
+          <ion-icon class="avatar" name="person-circle-outline" aria-hidden="true" />
+        }
+        <h1>{{ usuario.nombre }} {{ usuario.apellido }}</h1>
+
+        <div class="acciones-foto">
+          <ion-button fill="outline" [disabled]="foto.enviando() || foto.esperando()" (click)="camara.click()">
+            <ion-icon slot="start" name="camera-outline" aria-hidden="true" /> Tomar foto
+          </ion-button>
+          <ion-button fill="outline" [disabled]="foto.enviando() || foto.esperando()" (click)="galeria.click()">
+            <ion-icon slot="start" name="images-outline" aria-hidden="true" /> Galería
+          </ion-button>
+        </div>
+        <input #camara hidden type="file" accept="image/*" capture="user" (change)="elegirFoto($event)" />
+        <input #galeria hidden type="file" accept="image/jpeg,image/png,image/webp" (change)="elegirFoto($event)" />
+
+        @if (foto.enviando()) {
+          <p class="status cargando" role="status"><ion-spinner aria-hidden="true" /> Actualizando…</p>
+        }
+        @if (foto.error(); as error) {
+          <p class="alert" role="alert">{{ error }}</p>
+        }
+        @if (foto.esperando()) {
+          <p class="status" role="status">Demasiadas solicitudes. Espera unos segundos.</p>
+        }
+      </section>
+
+      <section class="card" aria-labelledby="datos-title">
+        <h2 id="datos-title">Datos de la cuenta</h2>
+        <dl class="datos">
+          <div><dt>Correo</dt><dd>{{ usuario.correo }}</dd></div>
+          <div><dt>Matrícula</dt><dd>{{ usuario.matricula }}</dd></div>
+          @if (estado.perfil.estudiante) {
+            <div><dt>Estudiante</dt><dd>{{ estado.perfil.estudiante }}</dd></div>
+          }
+          <div><dt>Cuenta creada</dt><dd>{{ formatear(usuario.creado) }}</dd></div>
+          <div><dt>Último acceso</dt><dd>{{ formatear(usuario.ultimo_login) }}</dd></div>
+        </dl>
+      </section>
+
+      <section class="card" aria-labelledby="seguridad-title">
+        <h2 id="seguridad-title">Seguridad</h2>
+        <ion-button expand="block" fill="outline" routerLink="/auth/change-password">
+          <ion-icon slot="start" name="key-outline" aria-hidden="true" /> Cambiar contraseña
+        </ion-button>
+        @if (controller.salida.error(); as error) {
+          <p class="alert" role="alert">{{ error }}</p>
+        }
+        <ion-button expand="block" color="danger" fill="outline" [disabled]="controller.salida.enviando()"
+          (click)="controller.cerrarSesion()">
+          @if (controller.salida.enviando()) {
+            <ion-spinner aria-hidden="true" /> Cerrando…
+          } @else {
+            <ion-icon slot="start" name="log-out-outline" aria-hidden="true" /> Cerrar sesión
+          }
+        </ion-button>
+      </section>
+    }
+  }
+</ion-content>

@@ -1,0 +1,42 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start"><ion-back-button defaultHref="/auth/login" text="" aria-label="Volver" /></ion-buttons>
+    <ion-title>Crear cuenta</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  @let envio = controller.envio;
+  <form [formGroup]="controller.form" (ngSubmit)="controller.registrar()" novalidate>
+    <div>
+      <h1>Crear cuenta</h1>
+      <p class="status">Todos los campos son obligatorios.</p>
+    </div>
+
+    <ion-input formControlName="matricula" label="Matrícula del capitán" labelPlacement="stacked" fill="outline"
+      inputmode="numeric" autocomplete="off" errorText="Escribe la matrícula del capitán (solo números)." />
+    <ion-input formControlName="nombre" label="Nombre" labelPlacement="stacked" fill="outline"
+      autocomplete="given-name" errorText="Escribe tu nombre." />
+    <ion-input formControlName="apellido" label="Apellido" labelPlacement="stacked" fill="outline"
+      autocomplete="family-name" errorText="Escribe tu apellido." />
+    <ion-input formControlName="correo" label="Correo" labelPlacement="stacked" fill="outline" type="email"
+      autocomplete="email" errorText="Escribe un correo válido." />
+    <ion-input formControlName="clave" label="Contraseña" labelPlacement="stacked" fill="outline" type="password"
+      autocomplete="new-password" helperText="Mínimo 6 caracteres." errorText="Usa al menos 6 caracteres.">
+      <ion-input-password-toggle slot="end" />
+    </ion-input>
+    <ion-input formControlName="confirmar" label="Confirmar contraseña" labelPlacement="stacked" fill="outline"
+      type="password" autocomplete="new-password" errorText="Las contraseñas no coinciden." />
+
+    @if (envio.error(); as error) {
+      <p class="alert" role="alert">{{ error }}</p>
+    }
+    @if (envio.esperando()) {
+      <p class="status" role="status">Demasiadas solicitudes. Espera unos segundos.</p>
+    }
+
+    <ion-button type="submit" expand="block" [disabled]="envio.enviando() || envio.esperando()">
+      @if (envio.enviando()) { <ion-spinner aria-hidden="true" /> Creando… } @else { Crear cuenta }
+    </ion-button>
+  </form>
+</ion-content>
