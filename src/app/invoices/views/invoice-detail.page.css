@@ -1,0 +1,37 @@
+.ncf-big { margin: 2px 0 0; font-size: 24px; font-weight: 600; word-break: break-all; }
+
+.facts { display: grid; gap: 12px; margin: 16px 0 0; }
+.facts div { display: flex; justify-content: space-between; gap: 16px; }
+.facts dt { color: var(--c-muted); font-size: 14px; }
+.facts dd { margin: 0; font-weight: 500; text-align: right; }
+.note { margin: 16px 0 0; padding: 12px; border-radius: var(--radius); background: var(--c-bg); font-size: 14px; }
+
+.items { list-style: none; margin: 0 0 16px; padding: 0; }
+.items li { display: flex; justify-content: space-between; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--c-border); }
+.items li:last-child { border-bottom: 0; }
+.items strong { display: block; font-weight: 500; }
+.line-total { font-weight: 600; white-space: nowrap; }
+
+/* Bloque de totales en azul marino, como en la referencia visual */
+.totals { background: var(--c-navy); color: #fff; border-radius: var(--radius); padding: 16px; display: grid; gap: 8px; }
+.totals div { display: flex; justify-content: space-between; gap: 12px; font-size: 14px; }
+.totals .grand { margin-top: 4px; padding-top: 12px; border-top: 1px solid rgba(255, 255, 255, 0.25); font-size: 18px; font-weight: 600; }
+
+.doc-actions { display: grid; gap: 12px; }
+.share-box { display: grid; gap: 12px; margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--c-border); }
+
+.map-box { --map-height: 200px; }
+
+.adj-list { list-style: none; margin: 0 0 16px; padding: 0; display: grid; gap: 12px; }
+.adj { display: flex; align-items: center; gap: 12px; padding: 8px; border: 1px solid var(--c-border); border-radius: var(--radius); }
+.adj img { width: 56px; height: 56px; object-fit: cover; border-radius: 8px; background: var(--c-bg); flex: none; }
+.adj-info { flex: 1; min-width: 0; }
+.adj-info strong { display: block; font-weight: 500; }
+.adj-info span { display: block; color: var(--c-muted); font-size: 13px; overflow-wrap: anywhere; }
+.adj-actions { display: flex; align-items: center; }
+.attach { display: grid; gap: 12px; }
+.notes { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.notes li { display: flex; justify-content: space-between; gap: 12px; }
+
+.facts dd, .ncf-big { overflow-wrap: anywhere; }
+.totals .grand { font-variant-numeric: tabular-nums; }

@@ -4,6 +4,11 @@ export const routes: Routes = [
   {
     path: '',
     title: 'Facturas',
-    loadComponent: () => import('../shared/views/feature-shell.component').then(m => m.FeatureShellComponent),
+    loadComponent: () => import('./views/invoices.page').then(m => m.InvoicesPage),
+  },
+  {
+    path: ':id',
+    title: 'Detalle de factura',
+    loadComponent: () => import('./views/invoice-detail.page').then(m => m.InvoiceDetailPage),
   },
 ];

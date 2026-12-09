@@ -1,0 +1,21 @@
+.search { position: relative; }
+.search app-icon { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: var(--c-muted); pointer-events: none; }
+.search .field { padding-left: 44px; }
+
+.map-card { padding: 0; overflow: hidden; --map-height: 220px; }
+
+.summary { display: flex; justify-content: space-between; gap: 8px; }
+
+.inv-card { display: flex; flex-direction: column; gap: 4px; cursor: pointer; }
+.ncf { font-size: 16px; font-weight: 600; word-break: break-all; }
+.receptor { margin: 4px 0 0; font-weight: 500; }
+.amount { margin: 4px 0 8px; font-size: 18px; font-weight: 600; }
+.inv-card .btn { margin-top: 4px; }
+
+.map-card { padding: var(--gap); }
+.map-card app-invoice-map { display: block; }
+.map-card .muted { margin-bottom: 8px; }
+.inv-card { gap: 8px; }
+.inv-card .amount { color: var(--c-navy); font-variant-numeric: tabular-nums; }
+.inv-card .btn { justify-content: space-between; }
+.summary { flex-wrap: wrap; }
