@@ -1,9 +1,11 @@
 <ion-header>
-  <ion-toolbar><ion-title>Mi perfil</ion-title></ion-toolbar>
+  <ion-toolbar>
+    <ion-buttons slot="start"><ion-back-button defaultHref="/more" aria-label="Volver a Más" /></ion-buttons>
+    <ion-title>Mi perfil</ion-title>
+  </ion-toolbar>
 </ion-header>
 
 <ion-content>
-  <app-module-navigation />
 
   @let estado = controller.estado();
   @switch (estado.kind) {
