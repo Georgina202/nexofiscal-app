@@ -2,6 +2,9 @@ import { Component, inject, signal } from '@angular/core';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import {
   IonButton,
+  IonButtons,
+  IonIcon,
+  IonTitle,
   IonContent,
   IonHeader,
   IonLabel,
@@ -11,6 +14,8 @@ import {
   IonSegmentButton,
   IonToolbar,
 } from '@ionic/angular';
+import { addIcons } from 'ionicons';
+import { addOutline, arrowBackOutline, chatbubblesOutline, newspaperOutline, playCircleOutline } from 'ionicons/icons';
 import { ForumController } from '../../controllers/forum.controller';
 import { NewsController } from '../../controllers/news.controller';
 import { VideoController } from '../../controllers/video.controller';
@@ -27,6 +32,9 @@ interface RefresherTarget { complete(): Promise<void> }
   imports: [
     RouterLink,
     IonButton,
+    IonButtons,
+    IonIcon,
+    IonTitle,
     IonContent,
     IonHeader,
     IonLabel,
@@ -40,7 +48,7 @@ interface RefresherTarget { complete(): Promise<void> }
     ForumListComponent,
   ],
   templateUrl: './community-home.component.html',
-  styleUrl: '../community-page.css',
+  styleUrl: '../community-page.scss',
 })
 export class CommunityHomeComponent {
   private readonly route = inject(ActivatedRoute);
@@ -48,6 +56,10 @@ export class CommunityHomeComponent {
   private readonly videoController = inject(VideoController);
   private readonly forumController = inject(ForumController);
   protected readonly section = signal<CommunitySection>(this.initialSection());
+
+  constructor() {
+    addIcons({ addOutline, arrowBackOutline, chatbubblesOutline, newspaperOutline, playCircleOutline });
+  }
 
   protected select(event: Event): void {
     const value = (event as SegmentEvent).detail.value;

@@ -44,7 +44,7 @@ addIcons({
       }
     </section>
   `,
-  styleUrl: '../../community-page.css',
+  styleUrl: '../../community-page.scss',
 })
 export class CommunityStateComponent {
   readonly icon = input('alert-circle-outline');

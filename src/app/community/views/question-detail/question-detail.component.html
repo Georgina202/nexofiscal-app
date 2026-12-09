@@ -40,7 +40,7 @@
             </span>
             <div class="author-copy">
               <span class="author-name">{{ question.autor || 'Comunidad NexoFiscal' }}</span>
-              @if (question.creado) { <span class="author-date">{{ question.creado | date:'medium' }}</span> }
+              @if (question.creado) { <span class="author-date">{{ question.creado | date:'dd/MM/yyyy · HH:mm' }}</span> }
             </div>
           </div>
           <h1>{{ question.titulo }}</h1>
@@ -68,7 +68,7 @@
               </span>
               <div class="author-copy">
                 <strong class="author-name">{{ answer.autor || 'Comunidad NexoFiscal' }}</strong>
-                @if (answer.creado) { <span class="author-date">{{ answer.creado | date:'medium' }}</span> }
+                @if (answer.creado) { <span class="author-date">{{ answer.creado | date:'dd/MM/yyyy · HH:mm' }}</span> }
               </div>
             </div>
             <p class="answer-content">{{ answer.contenido }}</p>

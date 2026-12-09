@@ -1,19 +1,26 @@
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap');
 
 :host {
-  --community-primary: #10243a;
-  --community-positive: #397b61;
-  --community-background: #f4f6f9;
-  --community-surface: #ffffff;
-  --community-text: #182230;
-  --community-muted: #64748b;
-  --community-error: #b54444;
-  --community-warning: #b77926;
-  --community-border: #dde3ea;
-  --ion-font-family: 'Inter', sans-serif;
+  --community-primary: var(--nf-navy, #10243a);
+  --community-positive: var(--nf-green, #397b61);
+  --community-background: var(--nf-bg, #f4f6f9);
+  --community-surface: var(--nf-surface, #ffffff);
+  --community-text: var(--nf-text, #182230);
+  --community-muted: var(--nf-text-muted, #64748b);
+  --community-error: var(--nf-red, #b54444);
+  --community-warning: var(--nf-orange, #b77926);
+  --community-border: var(--nf-border, #dde3ea);
+  --community-small: var(--nf-font-small, 14px);
+  --community-body: var(--nf-font-body, 16px);
+  --community-subtitle: var(--nf-font-subtitle, 18px);
+  --community-title: var(--nf-font-title, 24px);
+  --community-space: var(--nf-space-md, 16px);
+  --community-section: var(--nf-space-lg, 24px);
+  --community-radius: var(--nf-radius, 12px);
+  --community-touch: var(--nf-touch, 48px);
   display: block;
   color: var(--community-text);
-  font-family: var(--ion-font-family);
+  font-family: var(--ion-font-family, Inter, system-ui, sans-serif);
 }
 
 ion-content {
@@ -38,52 +45,30 @@ ion-toolbar {
 }
 
 ion-toolbar.home-toolbar {
-  --min-height: 78px;
-  --padding-start: 16px;
-  --padding-end: 16px;
+  --min-height: 64px;
+  --padding-start: 4px;
+  --padding-end: 12px;
 }
 
-.community-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  padding-block-end: 8px;
+ion-toolbar.home-toolbar ion-title {
+  padding-inline: 4px;
+  color: var(--community-primary);
+  font-size: var(--community-subtitle);
+  font-weight: 600;
 }
 
-.community-actions ion-button {
-  --background: var(--community-primary);
-  --border-color: var(--community-primary);
-  --color: var(--community-surface);
-  min-height: 48px;
-  margin: 0;
-}
-
-.community-actions ion-button[fill='outline'] {
-  --background: transparent;
+.home-toolbar ion-button {
   --color: var(--community-primary);
+  min-width: var(--community-touch);
+  min-height: var(--community-touch);
 }
 
-.page-heading {
-  display: flex;
-  min-height: 70px;
-  flex-direction: column;
-  justify-content: center;
-}
-
-.brand-label {
-  margin-bottom: 2px;
-  color: var(--community-positive);
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: .02em;
-}
-
-.page-heading h1 {
-  margin: 0;
-  color: var(--community-text);
-  font-size: 24px;
-  font-weight: 600;
-  line-height: 1.2;
+.home-toolbar .new-invoice {
+  --border-color: var(--community-primary);
+  --border-radius: var(--community-radius);
+  font-size: var(--community-small);
+  letter-spacing: 0;
+  text-transform: none;
 }
 
 ion-title.detail-title {
@@ -97,8 +82,8 @@ ion-title.detail-title {
 ion-back-button {
   --color: var(--community-primary);
   --icon-font-size: 22px;
-  --min-height: 44px;
-  --min-width: 44px;
+  --min-height: var(--community-touch);
+  --min-width: var(--community-touch);
 }
 
 .community-container {
@@ -106,7 +91,7 @@ ion-back-button {
   width: auto;
   max-width: 680px;
   margin: 0 auto;
-  padding: 16px 16px calc(32px + env(safe-area-inset-bottom));
+  padding: var(--community-space) var(--community-space) calc(32px + env(safe-area-inset-bottom));
 }
 
 .community-container.detail-container {
@@ -117,10 +102,10 @@ ion-back-button {
   box-sizing: border-box;
   display: flex;
   width: 100%;
-  margin: 0 0 24px;
+  margin: 0 0 var(--community-section);
   padding: 4px;
   border: 1px solid var(--community-border);
-  border-radius: 12px;
+  border-radius: var(--community-radius);
   background: var(--community-surface);
   box-shadow: none;
   overflow: hidden;
@@ -136,11 +121,11 @@ ion-back-button {
   --indicator-color: var(--community-primary);
   min-width: 0;
   width: 0;
-  min-height: 40px;
+  min-height: var(--community-touch);
   max-width: none;
   flex: 1 1 0;
   margin: 0;
-  font-size: 14px;
+  font-size: var(--community-small);
   font-weight: 500;
   letter-spacing: 0;
   text-transform: none;
@@ -163,32 +148,25 @@ ion-back-button {
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  margin: 0 0 12px;
+  margin: 0 0 var(--community-space);
 }
 
 .section-heading h2 {
   min-width: 0;
   margin: 0;
   color: var(--community-text);
-  font-size: 18px;
+  font-size: var(--community-subtitle);
   font-weight: 600;
   line-height: 1.3;
 }
 
-.section-kicker {
-  margin: 2px 0 0;
-  color: var(--community-muted);
-  font-size: 13px;
-  line-height: 1.4;
-}
-
 .community-card {
-  margin: 0 0 12px;
+  margin: 0 0 var(--community-space);
   overflow: hidden;
   border: 1px solid var(--community-border);
-  border-radius: 12px;
+  border-radius: var(--community-radius);
   background: var(--community-surface);
-  box-shadow: 0 4px 16px rgb(16 36 58 / 5%);
+  box-shadow: var(--nf-shadow, 0 1px 2px rgb(16 36 58 / 6%));
 }
 
 .community-card:active {
@@ -237,7 +215,7 @@ ion-back-button {
   margin: 0;
   overflow: hidden;
   color: var(--community-text);
-  font-size: 16px;
+  font-size: var(--community-body);
   font-weight: 600;
   line-height: 1.35;
   -webkit-box-orient: vertical;
@@ -250,7 +228,7 @@ ion-back-button {
   margin: 7px 0 0;
   overflow: hidden;
   color: var(--community-muted);
-  font-size: 13px;
+  font-size: var(--community-small);
   line-height: 1.45;
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 2;
@@ -264,7 +242,7 @@ ion-back-button {
   gap: 6px 12px;
   margin-top: 8px;
   color: var(--community-muted);
-  font-size: 12px;
+  font-size: var(--community-small);
   line-height: 1.4;
 }
 
@@ -286,7 +264,7 @@ ion-back-button {
   top: 50%;
   right: 12px;
   color: var(--community-muted);
-  font-size: 18px;
+  font-size: var(--community-subtitle);
   transform: translateY(-50%);
 }
 
@@ -334,8 +312,8 @@ ion-back-button {
   border: 2px solid var(--community-surface);
   border-radius: 50%;
   color: var(--community-surface);
-  background: rgb(16 36 58 / 82%);
-  box-shadow: 0 4px 12px rgb(16 36 58 / 18%);
+  background: color-mix(in srgb, var(--community-primary) 86%, transparent);
+  box-shadow: var(--nf-shadow, 0 1px 2px rgb(16 36 58 / 6%));
 }
 
 .play-indicator ion-icon {
@@ -353,20 +331,20 @@ ion-back-button {
 
 ion-searchbar {
   --background: var(--community-surface);
-  --border-radius: 12px;
+  --border-radius: var(--community-radius);
   --box-shadow: 0 0 0 1px var(--community-border);
   --cancel-button-color: var(--community-primary);
   --clear-button-color: var(--community-muted);
   --color: var(--community-text);
   --icon-color: var(--community-muted);
   --placeholder-color: var(--community-muted);
-  min-height: 48px;
+  min-height: var(--community-touch);
   padding: 0;
-  font-size: 14px;
+  font-size: var(--community-small);
 }
 
 ion-searchbar::part(container) {
-  min-height: 48px;
+  min-height: var(--community-touch);
 }
 
 .forum-card .card-link {
@@ -390,12 +368,12 @@ ion-searchbar::part(container) {
   border-radius: 50%;
   color: var(--community-surface);
   background: var(--community-positive);
-  font-size: 14px;
+  font-size: var(--community-small);
   font-weight: 600;
 }
 
 .avatar ion-icon {
-  font-size: 18px;
+  font-size: var(--community-subtitle);
 }
 
 .author-copy {
@@ -406,7 +384,7 @@ ion-searchbar::part(container) {
   display: block;
   overflow: hidden;
   color: var(--community-text);
-  font-size: 13px;
+  font-size: var(--community-small);
   font-weight: 600;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -416,7 +394,7 @@ ion-searchbar::part(container) {
   display: block;
   margin-top: 2px;
   color: var(--community-muted);
-  font-size: 12px;
+  font-size: var(--community-small);
 }
 
 .forum-card .card-title {
@@ -432,13 +410,13 @@ ion-searchbar::part(container) {
   align-items: center;
   margin-top: 12px;
   color: var(--community-muted);
-  font-size: 12px;
+  font-size: var(--community-small);
 }
 
 .forum-footer ion-icon {
   margin-right: 6px;
   color: var(--community-positive);
-  font-size: 16px;
+  font-size: var(--community-body);
 }
 
 .state-panel {
@@ -447,9 +425,9 @@ ion-searchbar::part(container) {
   grid-template-columns: 40px minmax(0, 1fr);
   gap: 4px 12px;
   border: 1px solid var(--community-border);
-  border-radius: 12px;
+  border-radius: var(--community-radius);
   background: var(--community-surface);
-  box-shadow: 0 4px 16px rgb(16 36 58 / 4%);
+  box-shadow: var(--nf-shadow, 0 1px 2px rgb(16 36 58 / 6%));
 }
 
 .state-icon {
@@ -460,7 +438,7 @@ ion-searchbar::part(container) {
   place-items: center;
   border-radius: 10px;
   color: var(--community-primary);
-  background: rgb(221 227 234 / 55%);
+  background: color-mix(in srgb, var(--community-primary) 9%, var(--community-surface));
 }
 
 .state-icon ion-icon {
@@ -469,7 +447,7 @@ ion-searchbar::part(container) {
 
 .state-panel.error .state-icon {
   color: var(--community-error);
-  background: rgb(181 68 68 / 9%);
+  background: color-mix(in srgb, var(--community-error) 10%, var(--community-surface));
 }
 
 .state-copy {
@@ -483,7 +461,7 @@ ion-searchbar::part(container) {
 
 .state-panel h2 {
   color: var(--community-text);
-  font-size: 16px;
+  font-size: var(--community-body);
   font-weight: 600;
   line-height: 1.35;
 }
@@ -491,7 +469,7 @@ ion-searchbar::part(container) {
 .state-panel p {
   margin-top: 4px;
   color: var(--community-muted);
-  font-size: 14px;
+  font-size: var(--community-small);
   line-height: 1.5;
 }
 
@@ -499,11 +477,11 @@ ion-searchbar::part(container) {
   --border-color: var(--community-primary);
   --border-radius: 10px;
   --color: var(--community-primary);
-  min-height: 40px;
+  min-height: var(--community-touch);
   grid-column: 2;
   justify-self: start;
   margin: 10px 0 0;
-  font-size: 13px;
+  font-size: var(--community-small);
   font-weight: 600;
   letter-spacing: 0;
   text-transform: none;
@@ -546,10 +524,10 @@ ion-searchbar::part(container) {
 
 .primary-button,
 .secondary-button {
-  --border-radius: 12px;
-  min-height: 48px;
+  --border-radius: var(--community-radius);
+  min-height: var(--community-touch);
   margin: 0;
-  font-size: 14px;
+  font-size: var(--community-small);
   font-weight: 600;
   letter-spacing: 0;
   text-transform: none;
@@ -574,7 +552,7 @@ ion-button.primary-button[disabled] {
 
 .primary-button ion-icon,
 .secondary-button ion-icon {
-  font-size: 18px;
+  font-size: var(--community-subtitle);
 }
 
 .load-more-button {
@@ -588,9 +566,9 @@ ion-button.primary-button[disabled] {
 .media-card {
   overflow: hidden;
   border: 1px solid var(--community-border);
-  border-radius: 12px;
+  border-radius: var(--community-radius);
   background: var(--community-surface);
-  box-shadow: 0 4px 16px rgb(16 36 58 / 5%);
+  box-shadow: var(--nf-shadow, 0 1px 2px rgb(16 36 58 / 6%));
 }
 
 .article-image {
@@ -609,7 +587,7 @@ ion-button.primary-button[disabled] {
 .media-card h1 {
   margin: 0;
   color: var(--community-text);
-  font-size: 24px;
+  font-size: var(--community-title);
   font-weight: 600;
   line-height: 1.3;
 }
@@ -624,12 +602,12 @@ ion-button.primary-button[disabled] {
   gap: 6px;
   margin-top: 10px;
   color: var(--community-muted);
-  font-size: 13px;
+  font-size: var(--community-small);
 }
 
 .article-meta ion-icon {
   color: var(--community-positive);
-  font-size: 16px;
+  font-size: var(--community-body);
 }
 
 .article-description {
@@ -637,7 +615,7 @@ ion-button.primary-button[disabled] {
   padding-bottom: 16px;
   border-bottom: 1px solid var(--community-border);
   color: var(--community-muted);
-  font-size: 14px;
+  font-size: var(--community-small);
   line-height: 1.6;
 }
 
@@ -669,7 +647,7 @@ ion-button.primary-button[disabled] {
 .answers-title {
   margin: 0;
   color: var(--community-text);
-  font-size: 18px;
+  font-size: var(--community-subtitle);
   font-weight: 600;
 }
 
@@ -682,7 +660,7 @@ ion-button.primary-button[disabled] {
   border-radius: 9px;
   color: var(--community-primary);
   background: var(--community-border);
-  font-size: 12px;
+  font-size: var(--community-small);
   font-weight: 600;
 }
 
@@ -691,13 +669,13 @@ ion-button.primary-button[disabled] {
   padding: 14px 16px;
   border: 1px solid var(--community-border);
   border-left: 3px solid var(--community-positive);
-  border-radius: 12px;
+  border-radius: var(--community-radius);
   background: var(--community-surface);
 }
 
 .answer-card .answer-content {
   margin-top: 10px;
-  font-size: 14px;
+  font-size: var(--community-small);
 }
 
 .form-card {
@@ -711,7 +689,7 @@ ion-button.primary-button[disabled] {
 .form-intro h1 {
   margin: 0;
   color: var(--community-text);
-  font-size: 24px;
+  font-size: var(--community-title);
   font-weight: 600;
   line-height: 1.3;
 }
@@ -719,14 +697,14 @@ ion-button.primary-button[disabled] {
 .form-intro p {
   margin: 6px 0 0;
   color: var(--community-muted);
-  font-size: 14px;
+  font-size: var(--community-small);
   line-height: 1.5;
 }
 
 .form-field {
   --background: var(--community-surface);
   --border-color: var(--community-border);
-  --border-radius: 12px;
+  --border-radius: var(--community-radius);
   --color: var(--community-text);
   --highlight-color-focused: var(--community-positive);
   --label-color: var(--community-muted);
@@ -737,7 +715,7 @@ ion-button.primary-button[disabled] {
 }
 
 .form-field::part(label) {
-  font-size: 13px;
+  font-size: var(--community-small);
   font-weight: 500;
 }
 
@@ -745,7 +723,7 @@ ion-button.primary-button[disabled] {
   display: block;
   margin: -10px 4px 16px;
   color: var(--community-error);
-  font-size: 12px;
+  font-size: var(--community-small);
   line-height: 1.4;
 }
 
@@ -755,8 +733,8 @@ ion-button.primary-button[disabled] {
   border-left: 3px solid var(--community-error);
   border-radius: 8px;
   color: var(--community-error);
-  background: rgb(181 68 68 / 7%);
-  font-size: 13px;
+  background: color-mix(in srgb, var(--community-error) 7%, var(--community-surface));
+  font-size: var(--community-small);
   line-height: 1.45;
 }
 
@@ -803,6 +781,52 @@ ion-button.primary-button[disabled] {
   }
 
   .forum-header .primary-button {
-    font-size: 13px;
+    font-size: var(--community-small);
+  }
+}
+
+.community-segment ion-icon {
+  font-size: var(--community-subtitle);
+}
+
+.card-link:focus-visible {
+  outline: 2px solid var(--community-primary);
+  outline-offset: -3px;
+}
+
+.news-card.featured .card-link {
+  display: block;
+}
+
+.news-card.featured .card-image,
+.news-card.featured .image-placeholder {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+}
+
+.news-card.featured .card-copy {
+  position: relative;
+  padding: var(--community-space) 2.75rem var(--community-space) var(--community-space);
+}
+
+.news-card.featured .card-title {
+  color: var(--community-primary);
+  font-size: var(--community-subtitle);
+}
+
+.news-card.featured .navigation-icon {
+  top: auto;
+  bottom: var(--community-space);
+  transform: none;
+}
+
+@media (max-width: 360px) {
+  ion-toolbar.home-toolbar {
+    --padding-end: 8px;
+  }
+
+  ion-toolbar.home-toolbar ion-title {
+    font-size: var(--community-body);
   }
 }

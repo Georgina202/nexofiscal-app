@@ -34,7 +34,7 @@ interface SearchEvent extends Event { detail: { value?: string | null } }
     CommunityStateComponent,
   ],
   templateUrl: './forum-list.component.html',
-  styleUrl: '../community-page.css',
+  styleUrl: '../community-page.scss',
 })
 export class ForumListComponent implements OnInit, OnDestroy {
   protected readonly controller = inject(ForumController);

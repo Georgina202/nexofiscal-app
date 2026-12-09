@@ -1,7 +1,6 @@
 <div class="section-heading forum-header">
   <div>
     <h2>Preguntas</h2>
-    <p class="section-kicker">Aprende con la comunidad</p>
   </div>
   <ion-button class="primary-button" routerLink="/community/forum/new">
     <ion-icon slot="start" name="add-outline" />
@@ -43,8 +42,6 @@
     icon="chatbubbles-outline"
     title="Todavía no hay preguntas"
     message="Sé la primera persona en iniciar una conversación."
-    actionLabel="Nueva pregunta"
-    actionLink="/community/forum/new"
   />
 } @else {
   @for (question of controller.questions(); track question.id) {
@@ -57,7 +54,7 @@
           </span>
           <div class="author-copy">
             <span class="author-name">{{ question.autor || 'Comunidad NexoFiscal' }}</span>
-            @if (question.creado) { <span class="author-date">{{ question.creado | date:'medium' }}</span> }
+            @if (question.creado) { <span class="author-date">{{ question.creado | date:'dd/MM/yyyy · HH:mm' }}</span> }
           </div>
         </div>
         <h3 class="card-title">{{ question.titulo }}</h3>
