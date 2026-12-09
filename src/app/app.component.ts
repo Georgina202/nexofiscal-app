@@ -51,6 +51,16 @@ const TABS = new Set(['/dashboard', '/catalogs', '/billing', '/billing/new', '/i
       font-weight: 500;
     }
 
+    ion-tab-button::part(native) {
+      padding-inline: 2px;
+    }
+
+    ion-tab-button ion-label {
+      font-size: 12px;
+      max-width: 100%;
+      overflow: visible;
+    }
+
     ion-tab-button[aria-selected="true"] {
       font-weight: 600;
     }
