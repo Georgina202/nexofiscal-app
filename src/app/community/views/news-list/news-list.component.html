@@ -1,7 +1,6 @@
 <div class="section-heading">
   <div>
     <h2>Últimas noticias</h2>
-    <p class="section-kicker">Actualidad sobre facturación electrónica</p>
   </div>
 </div>
 
@@ -34,11 +33,11 @@
     message="Cuando se publique nuevo contenido aparecerá en esta sección."
   />
 } @else {
-  @for (article of controller.news(); track article.id) {
-    <ion-card class="community-card news-card">
+  @for (article of controller.news(); track article.id; let first = $first) {
+    <ion-card class="community-card news-card" [class.featured]="first && !!article.imagen && !brokenImages.has(article.id)">
       <a class="card-link" [routerLink]="['/community/news', article.id]">
         @if (article.imagen && !brokenImages.has(article.id)) {
-          <img class="card-image" [src]="article.imagen" [alt]="article.titulo" loading="lazy"
+          <img class="card-image" [src]="article.imagen" alt="" loading="lazy"
             (error)="markImageBroken(article.id)" />
         } @else {
           <div class="image-placeholder" aria-hidden="true"><ion-icon name="image-outline" /></div>
@@ -47,7 +46,7 @@
           <h3 class="card-title">{{ article.titulo }}</h3>
           @if (article.fecha) {
             <div class="card-meta">
-              <span class="meta-item"><ion-icon name="calendar-clear-outline" />{{ article.fecha | date:'mediumDate' }}</span>
+              <span class="meta-item"><ion-icon name="calendar-clear-outline" />{{ article.fecha | date:'dd/MM/yyyy' }}</span>
             </div>
           }
           @if (article.descripcion) { <p class="card-summary">{{ article.descripcion }}</p> }

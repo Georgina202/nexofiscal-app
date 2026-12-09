@@ -1,7 +1,6 @@
 <div class="section-heading">
   <div>
-    <h2>Videos para aprender</h2>
-    <p class="section-kicker">Recursos breves y prácticos</p>
+    <h2>Videos</h2>
   </div>
 </div>
 
@@ -38,7 +37,7 @@
         <a class="card-link" [routerLink]="['/community/videos', video.id]">
           <div class="play-wrapper">
             @if (video.miniatura && !brokenImages.has(video.id)) {
-              <img class="card-image" [src]="video.miniatura" [alt]="video.nombre" loading="lazy"
+              <img class="card-image" [src]="video.miniatura" alt="" loading="lazy"
                 (error)="markImageBroken(video.id)" />
             } @else {
               <div class="image-placeholder" aria-hidden="true"><ion-icon name="image-outline" /></div>

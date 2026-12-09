@@ -22,7 +22,7 @@ addIcons({ imageOutline, playOutline });
     CommunityStateComponent,
   ],
   templateUrl: './video-list.component.html',
-  styleUrl: '../community-page.css',
+  styleUrl: '../community-page.scss',
 })
 export class VideoListComponent implements OnInit {
   protected readonly controller = inject(VideoController);

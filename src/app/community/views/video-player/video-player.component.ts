@@ -27,7 +27,7 @@ import { CommunityStateComponent } from '../components/community-state/community
     CommunityStateComponent,
   ],
   templateUrl: './video-player.component.html',
-  styleUrl: '../community-page.css',
+  styleUrl: '../community-page.scss',
 })
 export class VideoPlayerComponent implements OnInit {
   private readonly controller = inject(VideoController);
