@@ -1,0 +1,105 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start"><ion-back-button defaultHref="/catalogs" text="" /></ion-buttons>
+    <ion-title>{{ controller.titulo }}</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  @if (controller.cargando()) {
+    <p class="aviso" role="status"><ion-spinner name="crescent" /> Cargando cliente…</p>
+  } @else if (controller.errorCarga(); as mensaje) {
+    <div class="aviso error" role="alert">
+      <ion-icon name="alert-circle-outline" aria-hidden="true" />
+      <p>{{ mensaje }}</p>
+      <ion-button fill="outline" (click)="controller.iniciar(controller.id())">Reintentar</ion-button>
+    </div>
+  } @else {
+    <form [formGroup]="controller.form" (ngSubmit)="controller.guardar()" novalidate>
+      <div class="campo-con-accion">
+        <ion-input
+          label="RNC"
+          labelPlacement="stacked"
+          formControlName="rnc"
+          type="text"
+          inputmode="numeric"
+          maxlength="11"
+          placeholder="9 u 11 dígitos"
+          [errorText]="controller.errorDe('rnc') ?? ''"
+          [class.ion-invalid]="!!controller.errorDe('rnc')"
+          [class.ion-touched]="!!controller.errorDe('rnc')"
+        />
+        <ion-button
+          fill="outline"
+          type="button"
+          aria-label="Consultar RNC en la DGII"
+          [disabled]="controller.consultandoRnc() || controller.esperaRnc.segundos() > 0"
+          (click)="controller.consultarRnc()"
+        >
+          @if (controller.consultandoRnc()) {
+            <ion-spinner name="crescent" />
+          } @else if (controller.esperaRnc.segundos() > 0) {
+            {{ controller.esperaRnc.segundos() }} s
+          } @else {
+            <ion-icon slot="start" name="search-outline" />
+            Buscar
+          }
+        </ion-button>
+      </div>
+      @if (controller.resultadoRnc(); as resultado) {
+        <p class="resultado-rnc" [class.error]="!resultado.ok" [attr.role]="resultado.ok ? 'status' : 'alert'">
+          <ion-icon [name]="resultado.ok ? 'checkmark-circle-outline' : 'alert-circle-outline'" aria-hidden="true" />
+          {{ resultado.texto }}
+        </p>
+      }
+
+      <ion-input
+        label="Nombre o razón social"
+        labelPlacement="stacked"
+        formControlName="nombre"
+        type="text"
+        autocapitalize="words"
+        [errorText]="controller.errorDe('nombre') ?? ''"
+        [class.ion-invalid]="!!controller.errorDe('nombre')"
+        [class.ion-touched]="!!controller.errorDe('nombre')"
+      />
+      <ion-input label="Nombre comercial (opcional)" labelPlacement="stacked" formControlName="nombre_comercial" type="text" />
+      <ion-input label="Teléfono (opcional)" labelPlacement="stacked" formControlName="telefono" type="tel" inputmode="tel" />
+      <ion-input
+        label="Correo (opcional)"
+        labelPlacement="stacked"
+        formControlName="correo"
+        type="email"
+        inputmode="email"
+        autocapitalize="off"
+        [errorText]="controller.errorDe('correo') ?? ''"
+        [class.ion-invalid]="!!controller.errorDe('correo')"
+        [class.ion-touched]="!!controller.errorDe('correo')"
+      />
+      <ion-input label="Dirección (opcional)" labelPlacement="stacked" formControlName="direccion" type="text" />
+      <ion-textarea label="Notas (opcional)" labelPlacement="stacked" formControlName="notas" [autoGrow]="true" rows="2" />
+
+      @if (controller.errorGuardar(); as mensaje) {
+        <p class="error-general" role="alert">
+          <ion-icon name="alert-circle-outline" aria-hidden="true" />
+          {{ mensaje }}
+        </p>
+      }
+
+      <ion-button
+        expand="block"
+        type="submit"
+        class="boton-guardar"
+        [disabled]="controller.guardando() || controller.esperaGuardar.segundos() > 0"
+      >
+        @if (controller.guardando()) {
+          <ion-spinner name="crescent" />
+        } @else if (controller.esperaGuardar.segundos() > 0) {
+          Espera {{ controller.esperaGuardar.segundos() }} s
+        } @else {
+          Guardar cliente
+        }
+      </ion-button>
+    </form>
+  }
+</ion-content>

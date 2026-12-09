@@ -1,0 +1,83 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start"><ion-back-button defaultHref="/catalogs" text="" /></ion-buttons>
+    <ion-title>{{ controller.titulo }}</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  @if (controller.cargando()) {
+    <p class="aviso" role="status"><ion-spinner name="crescent" /> Cargando producto…</p>
+  } @else if (controller.errorCarga(); as mensaje) {
+    <div class="aviso error" role="alert">
+      <ion-icon name="alert-circle-outline" aria-hidden="true" />
+      <p>{{ mensaje }}</p>
+      <ion-button fill="outline" (click)="controller.iniciar(controller.id())">Reintentar</ion-button>
+    </div>
+  } @else {
+    <form [formGroup]="controller.form" (ngSubmit)="controller.guardar()" novalidate>
+      <ion-input
+        label="Nombre"
+        labelPlacement="stacked"
+        formControlName="nombre"
+        type="text"
+        maxlength="80"
+        [errorText]="controller.errorDe('nombre') ?? ''"
+        [class.ion-invalid]="!!controller.errorDe('nombre')"
+        [class.ion-touched]="!!controller.errorDe('nombre')"
+      />
+      <ion-input
+        label="Precio sin ITBIS (RD$)"
+        labelPlacement="stacked"
+        formControlName="precio"
+        type="number"
+        inputmode="decimal"
+        min="0"
+        [errorText]="controller.errorDe('precio') ?? ''"
+        [class.ion-invalid]="!!controller.errorDe('precio')"
+        [class.ion-touched]="!!controller.errorDe('precio')"
+      />
+      <ion-select label="Tipo" labelPlacement="stacked" formControlName="bien_servicio" interface="popover">
+        @for (tipo of tipos; track tipo.valor) {
+          <ion-select-option [value]="tipo.valor">{{ tipo.etiqueta }}</ion-select-option>
+        }
+      </ion-select>
+      <ion-select label="ITBIS" labelPlacement="stacked" formControlName="tasa_itbis" interface="popover">
+        @for (tasa of tasas; track tasa.valor) {
+          <ion-select-option [value]="tasa.valor">{{ tasa.etiqueta }}</ion-select-option>
+        }
+      </ion-select>
+      <ion-select label="Unidad de medida" labelPlacement="stacked" formControlName="unidad_medida" interface="popover">
+        @for (unidad of controller.unidades(); track unidad.codigo) {
+          <ion-select-option [value]="+unidad.codigo">{{ unidad.nombre }}</ion-select-option>
+        }
+      </ion-select>
+      <ion-input label="Código (opcional)" labelPlacement="stacked" formControlName="codigo" type="text" autocapitalize="characters" />
+      <ion-input label="Categoría (opcional)" labelPlacement="stacked" formControlName="categoria" type="text" />
+      <ion-textarea label="Descripción (opcional)" labelPlacement="stacked" formControlName="descripcion" [autoGrow]="true" rows="2" />
+      <ion-toggle formControlName="activo" labelPlacement="start">Activo</ion-toggle>
+
+      @if (controller.errorGuardar(); as mensaje) {
+        <p class="error-general" role="alert">
+          <ion-icon name="alert-circle-outline" aria-hidden="true" />
+          {{ mensaje }}
+        </p>
+      }
+
+      <ion-button
+        expand="block"
+        type="submit"
+        class="boton-guardar"
+        [disabled]="controller.guardando() || controller.espera.segundos() > 0"
+      >
+        @if (controller.guardando()) {
+          <ion-spinner name="crescent" />
+        } @else if (controller.espera.segundos() > 0) {
+          Espera {{ controller.espera.segundos() }} s
+        } @else {
+          Guardar producto
+        }
+      </ion-button>
+    </form>
+  }
+</ion-content>
