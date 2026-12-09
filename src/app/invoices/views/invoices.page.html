@@ -42,12 +42,6 @@
       </div>
     }
     @case ('ready') {
-      <section class="card map-card">
-        @if (ctrl.hasMore()) {
-          <p class="muted">Mapa parcial. Carga más facturas para ver ubicaciones de otras páginas.</p>
-        }
-        <app-invoice-map [invoices]="ctrl.withLocation()" [selectedId]="ctrl.selectedId()" (invoiceSelected)="ctrl.select($event)" />
-      </section>
       @if (ctrl.hasMore()) {
         <p class="muted">La búsqueda y el filtro se aplican a las facturas cargadas.</p>
       }
@@ -83,6 +77,15 @@
                 [disabled]="ctrl.loadingMore() || ctrl.cooldown.remaining() > 0">
           {{ ctrl.loadingMore() ? 'Cargando…' : 'Cargar más facturas' }}
         </button>
+      }
+      @if (ctrl.withLocation().length) {
+        <section class="card map-card" aria-labelledby="invoice-map-title">
+          <h2 id="invoice-map-title" class="section-title">Mapa de facturas</h2>
+          @if (ctrl.hasMore()) {
+            <p class="muted">Mapa parcial. Carga más facturas para ver ubicaciones de otras páginas.</p>
+          }
+          <app-invoice-map [invoices]="ctrl.withLocation()" [selectedId]="ctrl.selectedId()" (invoiceSelected)="ctrl.select($event)" />
+        </section>
       }
     }
   }
