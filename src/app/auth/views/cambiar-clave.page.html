@@ -1,0 +1,46 @@
+<ion-header>
+  <ion-toolbar>
+    @if (!controller.obligatorio()) {
+      <ion-buttons slot="start"><ion-back-button defaultHref="/auth/profile" text="" aria-label="Volver" /></ion-buttons>
+    }
+    <ion-title>Cambiar contraseña</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  @let envio = controller.envio;
+  <form [formGroup]="controller.form" (ngSubmit)="controller.cambiar()" novalidate>
+    <div>
+      <h1>Cambiar contraseña</h1>
+      @if (controller.obligatorio()) {
+        <p class="status" role="status">Entraste con una clave temporal. Crea una contraseña nueva para continuar.</p>
+      } @else {
+        <p class="status">Escribe tu contraseña actual y la nueva.</p>
+      }
+    </div>
+
+    @if (!controller.obligatorio()) {
+      <ion-input formControlName="actual" label="Contraseña actual" labelPlacement="stacked" fill="outline"
+        type="password" autocomplete="current-password" errorText="Escribe tu contraseña actual.">
+        <ion-input-password-toggle slot="end" />
+      </ion-input>
+    }
+    <ion-input formControlName="nueva" label="Contraseña nueva" labelPlacement="stacked" fill="outline" type="password"
+      autocomplete="new-password" helperText="Mínimo 6 caracteres." errorText="Usa al menos 6 caracteres.">
+      <ion-input-password-toggle slot="end" />
+    </ion-input>
+    <ion-input formControlName="confirmar" label="Confirmar contraseña nueva" labelPlacement="stacked" fill="outline"
+      type="password" autocomplete="new-password" errorText="Las contraseñas no coinciden." />
+
+    @if (envio.error(); as error) {
+      <p class="alert" role="alert">{{ error }}</p>
+    }
+    @if (envio.esperando()) {
+      <p class="status" role="status">Demasiadas solicitudes. Espera unos segundos.</p>
+    }
+
+    <ion-button type="submit" expand="block" [disabled]="envio.enviando() || envio.esperando()">
+      @if (envio.enviando()) { <ion-spinner aria-hidden="true" /> Guardando… } @else { Guardar contraseña }
+    </ion-button>
+  </form>
+</ion-content>

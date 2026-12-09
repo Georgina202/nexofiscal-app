@@ -1,0 +1,50 @@
+<ion-header class="community-header">
+  <ion-toolbar>
+    <ion-buttons slot="start"><ion-back-button defaultHref="/community/forum" text="" /></ion-buttons>
+    <ion-title class="detail-title">Nueva pregunta</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <main class="community-container detail-container">
+    <form class="form-card" [formGroup]="form" (ngSubmit)="submit()" novalidate>
+      <div class="form-intro">
+        <h1>Comparte tu pregunta</h1>
+        <p>Describe con claridad lo que necesitas saber.</p>
+      </div>
+
+      <ion-input class="form-field" fill="outline" label="Título" labelPlacement="stacked"
+        formControlName="titulo" autocomplete="off" />
+      @if (form.controls.titulo.touched && form.controls.titulo.invalid) {
+        <span class="field-error">Escribe un título válido.</span>
+      }
+
+      <ion-textarea class="form-field" fill="outline" label="Contenido" labelPlacement="stacked"
+        formControlName="contenido" [autoGrow]="true" [rows]="6" />
+      @if (form.controls.contenido.touched && form.controls.contenido.invalid) {
+        <span class="field-error">Explica tu pregunta antes de publicarla.</span>
+      }
+
+      @if (controller.publishError()) {
+        @if (isSessionError()) {
+          <app-community-state
+            tone="error"
+            icon="lock-closed-outline"
+            title="Sesión no disponible"
+            message="Inicia sesión nuevamente para publicar tu pregunta."
+            actionLabel="Iniciar sesión"
+            actionLink="/auth/login"
+            [actionQueryParams]="{ returnUrl: '/community/forum/new' }"
+          />
+        } @else {
+          <p class="form-error" role="alert">{{ controller.publishError() }}</p>
+        }
+      }
+
+      <ion-button class="primary-button" expand="block" type="submit"
+        [disabled]="form.invalid || controller.publishing()">
+        @if (controller.publishing()) { <ion-spinner name="crescent" /> } @else { Publicar pregunta }
+      </ion-button>
+    </form>
+  </main>
+</ion-content>

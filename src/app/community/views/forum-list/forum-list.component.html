@@ -1,0 +1,79 @@
+<div class="section-heading forum-header">
+  <div>
+    <h2>Preguntas</h2>
+    <p class="section-kicker">Aprende con la comunidad</p>
+  </div>
+  <ion-button class="primary-button" routerLink="/community/forum/new">
+    <ion-icon slot="start" name="add-outline" />
+    Nueva pregunta
+  </ion-button>
+</div>
+
+<div class="forum-tools">
+  <ion-searchbar
+    aria-label="Buscar preguntas"
+    placeholder="Buscar en el foro"
+    [value]="controller.search()"
+    [debounce]="0"
+    (ionInput)="search($event)"
+  />
+</div>
+
+@if (controller.loading() && controller.questions().length === 0) {
+  @for (item of [1, 2, 3]; track item) {
+    <div class="community-card skeleton-card forum-skeleton" aria-hidden="true">
+      <ion-skeleton-text animated style="width: 34%" />
+      <ion-skeleton-text animated style="width: 82%" />
+      <ion-skeleton-text animated style="width: 64%" />
+    </div>
+  }
+} @else if (controller.error()) {
+  <app-community-state
+    tone="error"
+    [icon]="isSessionError() ? 'lock-closed-outline' : 'cloud-offline-outline'"
+    [title]="isSessionError() ? 'Sesión no disponible' : 'No pudimos cargar el contenido'"
+    [message]="isSessionError() ? 'Inicia sesión nuevamente para continuar.' : controller.error()!"
+    [actionLabel]="isSessionError() ? 'Iniciar sesión' : 'Reintentar'"
+    [actionLink]="isSessionError() ? '/auth/login' : null"
+    [actionQueryParams]="isSessionError() ? { returnUrl: '/community/forum' } : null"
+    (action)="controller.load(true)"
+  />
+} @else if (controller.empty()) {
+  <app-community-state
+    icon="chatbubbles-outline"
+    title="Todavía no hay preguntas"
+    message="Sé la primera persona en iniciar una conversación."
+    actionLabel="Nueva pregunta"
+    actionLink="/community/forum/new"
+  />
+} @else {
+  @for (question of controller.questions(); track question.id) {
+    <ion-card class="community-card forum-card">
+      <a class="card-link" [routerLink]="['/community/forum', question.id]">
+        <div class="author-row">
+          <span class="avatar" aria-hidden="true">
+            @if (question.autor) { {{ question.autor.charAt(0).toLocaleUpperCase() }} }
+            @else { <ion-icon name="person-outline" /> }
+          </span>
+          <div class="author-copy">
+            <span class="author-name">{{ question.autor || 'Comunidad NexoFiscal' }}</span>
+            @if (question.creado) { <span class="author-date">{{ question.creado | date:'medium' }}</span> }
+          </div>
+        </div>
+        <h3 class="card-title">{{ question.titulo }}</h3>
+        <p class="question-preview">{{ question.contenido }}</p>
+        <div class="forum-footer">
+          <ion-icon name="chatbubble-ellipses-outline" />
+          <span>{{ question.total_respuestas }} {{ question.total_respuestas === 1 ? 'respuesta' : 'respuestas' }}</span>
+        </div>
+        <ion-icon class="navigation-icon" name="chevron-forward-outline" aria-hidden="true" />
+      </a>
+    </ion-card>
+  }
+  @if (controller.hasMore()) {
+    <ion-button class="secondary-button load-more-button" expand="block" fill="outline"
+      [disabled]="controller.loading()" (click)="controller.loadMore()">
+      {{ controller.loading() ? 'Cargando…' : 'Cargar más preguntas' }}
+    </ion-button>
+  }
+}

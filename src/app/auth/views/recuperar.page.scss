@@ -1,0 +1,11 @@
+.temporal {
+  display: block;
+  padding: var(--auth-space-md);
+  border: 1px dashed var(--auth-navy);
+  border-radius: var(--auth-radius);
+  font-size: var(--auth-font-title);
+  font-weight: 600;
+  letter-spacing: .1em;
+  text-align: center;
+  user-select: all;
+}

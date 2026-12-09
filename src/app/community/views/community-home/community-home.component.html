@@ -1,0 +1,33 @@
+<ion-header class="community-header">
+  <ion-toolbar class="home-toolbar">
+    <div class="page-heading">
+      <span class="brand-label">NexoFiscal</span>
+      <h1>Comunidad</h1>
+    </div>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <ion-refresher slot="fixed" (ionRefresh)="refresh($event)">
+    <ion-refresher-content pullingText="Desliza para actualizar" refreshingSpinner="crescent" />
+  </ion-refresher>
+  <main class="community-container">
+    <ion-segment class="community-segment" [value]="section()" (ionChange)="select($event)">
+      <ion-segment-button value="news" [class.segment-active]="section() === 'news'">
+        <ion-label>Noticias</ion-label>
+      </ion-segment-button>
+      <ion-segment-button value="videos" [class.segment-active]="section() === 'videos'">
+        <ion-label>Videos</ion-label>
+      </ion-segment-button>
+      <ion-segment-button value="forum" [class.segment-active]="section() === 'forum'">
+        <ion-label>Foro</ion-label>
+      </ion-segment-button>
+    </ion-segment>
+
+    @switch (section()) {
+      @case ('videos') { <app-video-list /> }
+      @case ('forum') { <app-forum-list /> }
+      @default { <app-news-list /> }
+    }
+  </main>
+</ion-content>
