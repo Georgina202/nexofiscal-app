@@ -1,0 +1,47 @@
+<ion-header class="community-header">
+  <ion-toolbar>
+    <ion-buttons slot="start"><ion-back-button defaultHref="/community/news" text="" /></ion-buttons>
+    <ion-title class="detail-title">Noticia</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <main class="community-container detail-container">
+    @if (controller.loadingDetail()) {
+      <div class="article-card" aria-hidden="true">
+        <ion-skeleton-text animated style="width: 100%; height: 190px; margin: 0" />
+        <div class="article-body">
+          <ion-skeleton-text animated style="width: 86%" />
+          <ion-skeleton-text animated style="width: 44%" />
+          <ion-skeleton-text animated style="width: 96%" />
+          <ion-skeleton-text animated style="width: 78%" />
+        </div>
+      </div>
+    } @else if (controller.detailError() || !controller.selected()) {
+      <app-community-state
+        tone="error"
+        [icon]="isSessionError() ? 'lock-closed-outline' : 'alert-circle-outline'"
+        [title]="isSessionError() ? 'Sesión no disponible' : 'No pudimos abrir la noticia'"
+        [message]="isSessionError() ? 'Inicia sesión nuevamente para continuar.' : (controller.detailError() || 'La noticia solicitada no está disponible.')"
+        [actionLabel]="isSessionError() ? 'Iniciar sesión' : (id > 0 ? 'Reintentar' : null)"
+        [actionLink]="isSessionError() ? '/auth/login' : null"
+        [actionQueryParams]="isSessionError() ? { returnUrl: '/community/news/' + id } : null"
+        (action)="controller.loadDetail(id)"
+      />
+    } @else if (controller.selected(); as article) {
+      <article class="article-card">
+        @if (article.imagen && !imageBroken) {
+          <img class="article-image" [src]="article.imagen" [alt]="article.titulo" (error)="imageBroken = true" />
+        }
+        <div class="article-body">
+          <h1>{{ article.titulo }}</h1>
+          @if (article.fecha) {
+            <div class="article-meta"><ion-icon name="calendar-clear-outline" />{{ article.fecha | date:'longDate' }}</div>
+          }
+          @if (article.descripcion) { <p class="article-description">{{ article.descripcion }}</p> }
+          <p class="article-content">{{ article.contenido }}</p>
+        </div>
+      </article>
+    }
+  </main>
+</ion-content>
