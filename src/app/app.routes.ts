@@ -9,5 +9,6 @@ export const routes: Routes = [
   { path: 'billing', canActivate: [requireSession], loadChildren: () => import('./billing/billing.routes').then(m => m.routes) },
   { path: 'invoices', canActivate: [requireSession], loadChildren: () => import('./invoices/invoices.routes').then(m => m.routes) },
   { path: 'community', canActivate: [requireSession], loadChildren: () => import('./community/community.routes').then(m => m.routes) },
+  { path: 'more', title: 'Más', canActivate: [requireSession], loadComponent: () => import('./shared/views/more.page').then(m => m.MorePage) },
   { path: '**', redirectTo: 'dashboard' },
 ];

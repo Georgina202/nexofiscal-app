@@ -58,9 +58,10 @@ ion-button {
 
 .summary {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: var(--dashboard-space-md);
   max-width: 46rem;
+  margin-inline: auto;
 }
 
 .summary div {
@@ -71,6 +72,7 @@ ion-button {
 }
 
 .summary .summary-total {
+  grid-column: 1 / -1;
   background: var(--dashboard-navy);
   color: var(--dashboard-surface);
   border-color: var(--dashboard-navy);
@@ -81,6 +83,7 @@ ion-button {
   font-size: var(--dashboard-font-title);
   font-weight: 600;
   overflow-wrap: anywhere;
+  font-variant-numeric: tabular-nums;
 }
 
 .chart-scroll {
@@ -121,3 +124,23 @@ ion-button {
 .chart strong {
   display: block;
 }
+
+ion-header { box-shadow: none; border-bottom: 1px solid var(--dashboard-border); }
+ion-header::after { display: none; }
+ion-toolbar { --background: var(--dashboard-surface); --color: var(--dashboard-navy); }
+
+h1, .chart-card { max-width: 46rem; margin-inline: auto; }
+h1 { color: var(--dashboard-navy); }
+
+.summary-total dd { font-size: clamp(1.5rem, 6vw, 2.125rem); }
+.summary div:not(.summary-total) dd { font-size: var(--dashboard-font-subtitle); }
+
+.chart-card {
+  padding: var(--dashboard-space-md);
+  border: 1px solid var(--dashboard-border);
+  border-radius: var(--dashboard-radius);
+  background: var(--dashboard-surface);
+}
+
+.chart-card h2 { margin: 0 0 var(--dashboard-space-md); color: var(--dashboard-navy); }
+.bar { max-width: 2.75rem; border-radius: 3px 3px 0 0; }

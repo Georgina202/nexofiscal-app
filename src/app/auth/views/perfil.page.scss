@@ -1,16 +1,59 @@
-app-module-navigation {
-  display: block;
-  margin-bottom: var(--auth-space-lg);
+:host {
+  --perfil-navy: var(--nf-navy, #10243a);
+  --perfil-surface: var(--nf-surface, #fff);
+  --perfil-border: var(--nf-border, #dde3ea);
+  --perfil-space: var(--nf-space-md, 16px);
+  --perfil-radius: var(--nf-radius, 12px);
 }
 
-.perfil {
+ion-header { box-shadow: none; border-bottom: 1px solid var(--perfil-border); }
+ion-header::after { display: none; }
+ion-toolbar { --background: var(--perfil-surface); --color: var(--perfil-navy); }
+
+.card.perfil {
+  padding: 0;
+  overflow: hidden;
+}
+
+.perfil-identidad {
+  display: grid;
   justify-items: center;
+  gap: var(--perfil-space);
+  width: 100%;
+  padding: var(--nf-space-lg, 24px) var(--perfil-space);
+  background: var(--perfil-navy);
+  color: var(--perfil-surface);
   text-align: center;
 }
 
+.perfil-identidad h1 {
+  margin: 0;
+  color: inherit;
+  font-size: var(--nf-font-title, 24px);
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.card.perfil .avatar {
+  width: 4.75rem;
+  height: 4.75rem;
+  border: 1px solid color-mix(in srgb, var(--perfil-surface) 28%, transparent);
+  background: color-mix(in srgb, var(--perfil-surface) 12%, transparent);
+  color: inherit;
+}
+
+.perfil .acciones-foto {
+  padding: 0 var(--perfil-space) var(--perfil-space);
+  margin-top: var(--perfil-space);
+}
+
+.perfil > .status,
+.perfil > .alert {
+  margin-inline: var(--perfil-space);
+}
+
+.datos div:last-child { border-bottom: 0; }
 .avatar {
-  width: 7rem;
-  height: 7rem;
   border: 1px solid var(--auth-border);
   border-radius: 50%;
   object-fit: cover;
