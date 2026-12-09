@@ -1,0 +1,283 @@
+@let emision = controller.emision();
+@let paso = controller.paso();
+
+<ion-header>
+  <ion-toolbar>
+    @if (paso > 1 && emision.kind !== 'done') {
+      <ion-buttons slot="start">
+        <ion-button (click)="controller.anterior()" [disabled]="controller.ocupado()" aria-label="Volver al paso anterior">
+          <ion-icon slot="icon-only" name="arrow-back-outline" />
+        </ion-button>
+      </ion-buttons>
+    }
+    <ion-title>Nueva factura</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <div class="page">
+    @if (controller.sesionRequerida()) {
+      <div class="card aviso" role="alert">
+        <p><strong>Inicia sesión para emitir facturas.</strong></p>
+        <p class="muted">La emisión necesita tu sesión para registrar la factura a tu nombre.</p>
+        <ion-button fill="outline" routerLink="/auth/login">Ir a iniciar sesión</ion-button>
+      </div>
+    }
+
+    @if (emision.kind === 'done') {
+      <!-- Resultado de la emisión -->
+      @let estado = emision.estado?.estado_dgii ?? emision.factura.estado_dgii;
+      <section class="resultado" [class]="'estado-' + estado" aria-live="polite">
+        <ion-icon [name]="iconoEstado(estado)" class="resultado-icono" aria-hidden="true" />
+        <h1>{{ tituloEstado(estado) }}</h1>
+        @if (emision.consultando) {
+          <p class="cargando" role="status"><ion-spinner name="dots" /> Consultando el estado en la DGII…</p>
+        }
+      </section>
+
+      <div class="card destacada">
+        <span class="etiqueta">Total</span>
+        <span class="monto">{{ rd(emision.factura.total) }}</span>
+        <span class="detalle">ITBIS {{ rd(emision.factura.total_itbis) }}</span>
+      </div>
+
+      <dl class="card datos">
+        <div><dt>Comprobante (NCF)</dt><dd>{{ emision.factura.ncf }}</dd></div>
+        <div><dt>Tipo</dt><dd>{{ emision.factura.tipo_nombre || nombreTipo(emision.factura.tipo_ecf) }}</dd></div>
+        @if (emision.estado?.mensaje_dgii ?? emision.factura.mensaje_dgii; as mensaje) {
+          <div><dt>Respuesta de la DGII</dt><dd>{{ mensaje }}</dd></div>
+        }
+        @if (emision.estado?.sugerencia; as sugerencia) {
+          <div><dt>Sugerencia</dt><dd>{{ sugerencia }}</dd></div>
+        }
+      </dl>
+
+      @if (emision.errorEstado) {
+        <p class="error" role="alert">{{ emision.errorEstado }}</p>
+      }
+      @if (!emision.consultando && estado === 'enviado') {
+        <ion-button expand="block" fill="outline" (click)="controller.consultarEstadoDeNuevo()">
+          Consultar estado de nuevo
+        </ion-button>
+      }
+      <ion-button expand="block" fill="clear" routerLink="/invoices">Ver en mis facturas</ion-button>
+    } @else {
+      <!-- Indicador de pasos -->
+      <ol class="pasos" aria-label="Pasos de la factura">
+        @for (nombre of pasos; track nombre; let i = $index) {
+          <li [class.actual]="paso === i + 1" [class.hecho]="paso > i + 1" [attr.aria-current]="paso === i + 1 ? 'step' : null">
+            <span class="numero">{{ i + 1 }}</span>
+            <span class="nombre">{{ nombre }}</span>
+          </li>
+        }
+      </ol>
+
+      @switch (paso) {
+        @case (1) {
+          <h2>Tipo de comprobante</h2>
+          <ion-segment [value]="controller.tipoEcf()" (ionChange)="elegirTipo($event)">
+            <ion-segment-button value="32"><ion-label>Consumo (32)</ion-label></ion-segment-button>
+            <ion-segment-button value="31"><ion-label>Crédito fiscal (31)</ion-label></ion-segment-button>
+          </ion-segment>
+          <p class="ayuda">
+            @if (controller.tipoEcf() === '31') {
+              Para empresas que necesitan crédito fiscal. Requiere un cliente con RNC.
+            } @else {
+              Para consumidores finales. El cliente es opcional.
+            }
+          </p>
+
+          <h2>Cliente @if (controller.tipoEcf() === '32') { <span class="muted">(opcional)</span> }</h2>
+          @if (controller.cliente(); as cliente) {
+            <div class="card seleccion">
+              <ion-icon name="person-outline" aria-hidden="true" />
+              <div>
+                <strong>{{ cliente.nombre }}</strong>
+                <span class="muted">{{ cliente.rnc ? 'RNC ' + cliente.rnc : 'Sin RNC' }}</span>
+              </div>
+              <ion-button fill="clear" (click)="controller.elegirCliente(null)">Cambiar</ion-button>
+            </div>
+          } @else {
+            <ion-searchbar placeholder="Buscar por nombre o RNC" [debounce]="0"
+              (ionInput)="controller.buscarClientes(valorDe($event))" />
+            @let clientes = controller.clientes();
+            @if (clientes.kind === 'loading') {
+              <p class="cargando" role="status"><ion-spinner name="dots" /> Buscando clientes…</p>
+            } @else if (clientes.kind === 'error') {
+              <p class="error" role="alert">{{ clientes.message }}</p>
+              <ion-button fill="outline" (click)="controller.buscarClientes('')">Reintentar</ion-button>
+            } @else {
+                @let encontrados = clientes.items;
+                @if (encontrados.length) {
+                  <ion-list class="card lista" lines="full">
+                    @for (opcion of encontrados; track opcion.id) {
+                      <ion-item button detail="false" (click)="controller.elegirCliente(opcion)">
+                        <ion-label>
+                          {{ opcion.nombre }}
+                          <p>{{ opcion.rnc ? 'RNC ' + opcion.rnc : 'Sin RNC' }}</p>
+                        </ion-label>
+                      </ion-item>
+                    }
+                  </ion-list>
+                } @else {
+                  <p class="vacio">No hay clientes con ese nombre. Puedes crearlos en Catálogos.</p>
+                }
+            }
+          }
+          @if (controller.mostrarErrores() && controller.errorPaso1(); as error) {
+            <p class="error" role="alert"><ion-icon name="alert-circle-outline" aria-hidden="true" /> {{ error }}</p>
+          }
+        }
+
+        @case (2) {
+          <h2>Productos en la factura</h2>
+          @if (controller.lineas().length) {
+            <ion-list class="card lista" lines="full">
+              @for (linea of controller.lineas(); track linea.producto.id) {
+                <ion-item>
+                  <ion-label>
+                    {{ linea.producto.nombre }}
+                    <p>{{ rd(linea.producto.precio) }} c/u · ITBIS {{ linea.producto.tasa_itbis }}%</p>
+                  </ion-label>
+                  <div class="cantidad" slot="end">
+                    <ion-button fill="outline" size="small" [disabled]="linea.cantidad <= 1"
+                      (click)="controller.fijarCantidad(linea.producto.id, linea.cantidad - 1)"
+                      [attr.aria-label]="'Quitar una unidad de ' + linea.producto.nombre">
+                      <ion-icon slot="icon-only" name="remove-outline" />
+                    </ion-button>
+                    <ion-input type="number" inputmode="numeric" min="1" [value]="linea.cantidad"
+                      [attr.aria-label]="'Cantidad de ' + linea.producto.nombre"
+                      (ionChange)="controller.fijarCantidad(linea.producto.id, +valorDe($event))" />
+                    <ion-button fill="outline" size="small"
+                      (click)="controller.fijarCantidad(linea.producto.id, linea.cantidad + 1)"
+                      [attr.aria-label]="'Agregar una unidad de ' + linea.producto.nombre">
+                      <ion-icon slot="icon-only" name="add-outline" />
+                    </ion-button>
+                    <ion-button fill="clear" color="danger" size="small" (click)="controller.quitarLinea(linea.producto.id)"
+                      [attr.aria-label]="'Quitar ' + linea.producto.nombre + ' de la factura'">
+                      <ion-icon slot="icon-only" name="trash-outline" />
+                    </ion-button>
+                  </div>
+                </ion-item>
+              }
+            </ion-list>
+            <p class="subtotal">Subtotal sin ITBIS: <strong>{{ rd(controller.subtotalEstimado()) }}</strong></p>
+          } @else {
+            <p class="vacio">Aún no has agregado productos. Búscalos abajo.</p>
+          }
+
+          <h2>Agregar productos</h2>
+          <ion-searchbar placeholder="Buscar producto o servicio" [debounce]="0"
+            (ionInput)="controller.buscarProductos(valorDe($event))" />
+          @let productos = controller.productos();
+          @if (productos.kind === 'loading') {
+            <p class="cargando" role="status"><ion-spinner name="dots" /> Buscando productos…</p>
+          } @else if (productos.kind === 'error') {
+            <p class="error" role="alert">{{ productos.message }}</p>
+            <ion-button fill="outline" (click)="controller.buscarProductos('')">Reintentar</ion-button>
+          } @else {
+              @let disponibles = productos.items;
+              @if (disponibles.length) {
+                <ion-list class="card lista" lines="full">
+                  @for (producto of disponibles; track producto.id) {
+                    <ion-item button detail="false" (click)="controller.agregarProducto(producto)">
+                      <ion-label>
+                        {{ producto.nombre }}
+                        <p>{{ rd(producto.precio) }} · ITBIS {{ producto.tasa_itbis }}%</p>
+                      </ion-label>
+                      <ion-icon slot="end" name="add-outline" aria-hidden="true" />
+                    </ion-item>
+                  }
+                </ion-list>
+              } @else {
+                <p class="vacio">No hay productos con ese nombre. Puedes crearlos en Catálogos.</p>
+              }
+          }
+
+          <h2>Forma de pago</h2>
+          <ion-list class="card lista" lines="none">
+            <ion-item>
+              <ion-select label="Forma de pago" labelPlacement="stacked" interface="action-sheet"
+                [value]="controller.formaPago()" (ionChange)="controller.elegirFormaPago(+valorDe($event))">
+                @for (forma of formasPago; track forma.codigo) {
+                  <ion-select-option [value]="forma.codigo">{{ forma.nombre }}</ion-select-option>
+                }
+              </ion-select>
+            </ion-item>
+          </ion-list>
+
+          @if (controller.mostrarErrores() && controller.errorPaso2(); as error) {
+            <p class="error" role="alert"><ion-icon name="alert-circle-outline" aria-hidden="true" /> {{ error }}</p>
+          }
+        }
+
+        @case (3) {
+          <h2>Resumen</h2>
+          <dl class="card datos">
+            <div><dt>Comprobante</dt><dd>{{ nombreTipo(controller.tipoEcf()) }}</dd></div>
+            <div><dt>Cliente</dt><dd>{{ controller.cliente()?.nombre ?? 'Consumidor final' }}</dd></div>
+            <div><dt>Productos</dt><dd>{{ controller.lineas().length }}</dd></div>
+          </dl>
+
+          @let calculo = controller.calculo();
+          @if (calculo.kind === 'loading') {
+            <p class="cargando" role="status"><ion-spinner name="dots" /> Calculando ITBIS y total…</p>
+          } @else if (calculo.kind === 'error') {
+            <p class="error" role="alert">{{ calculo.message }}</p>
+            <ion-button fill="outline" (click)="controller.calcular()">Reintentar</ion-button>
+          } @else if (calculo.kind === 'ready') {
+              @let totales = calculo.calculo;
+              <dl class="card datos totales">
+                <div><dt>Subtotal</dt><dd>{{ rd(totales.subtotal) }}</dd></div>
+                @if (totales.descuentos) { <div><dt>Descuentos</dt><dd>−{{ rd(totales.descuentos) }}</dd></div> }
+                @if (totales.itbis_18) { <div><dt>ITBIS 18%</dt><dd>{{ rd(totales.itbis_18) }}</dd></div> }
+                @if (totales.itbis_16) { <div><dt>ITBIS 16%</dt><dd>{{ rd(totales.itbis_16) }}</dd></div> }
+                <div><dt>Total ITBIS</dt><dd>{{ rd(totales.total_itbis) }}</dd></div>
+              </dl>
+              <div class="card destacada">
+                <span class="etiqueta">Total a facturar</span>
+                <span class="monto">{{ rd(totales.total) }}</span>
+              </div>
+              @for (aviso of totales.avisos; track aviso) {
+                <p class="advertencia"><ion-icon name="alert-circle-outline" aria-hidden="true" /> {{ aviso }}</p>
+              }
+              <p class="ayuda"><ion-icon name="location-outline" aria-hidden="true" /> Al emitir se guardará la ubicación GPS de este teléfono.</p>
+          }
+
+          @if (emision.kind === 'locating') {
+            <p class="cargando" role="status"><ion-spinner name="dots" /> Obteniendo tu ubicación…</p>
+          } @else if (emision.kind === 'sending') {
+            <p class="cargando" role="status"><ion-spinner name="dots" /> Enviando la factura a la DGII…</p>
+          } @else if (emision.kind === 'error') {
+            <p class="error" role="alert">
+              <ion-icon name="alert-circle-outline" aria-hidden="true" /> {{ emision.message }}
+              @if (emision.waitSeconds) { Espera unos segundos antes de reintentar. }
+            </p>
+          }
+        }
+      }
+    }
+  </div>
+</ion-content>
+
+@if (emision.kind === 'done') {
+  <ion-footer class="ion-no-border">
+    <div class="acciones">
+      <ion-button expand="block" (click)="controller.nuevaFactura()">Nueva factura</ion-button>
+    </div>
+  </ion-footer>
+} @else {
+  <ion-footer class="ion-no-border">
+    <div class="acciones">
+      @switch (paso) {
+        @case (1) { <ion-button expand="block" (click)="controller.siguiente()">Continuar</ion-button> }
+        @case (2) { <ion-button expand="block" (click)="controller.siguiente()">Revisar factura</ion-button> }
+        @case (3) {
+          <ion-button expand="block" [disabled]="!controller.puedeEmitir()" (click)="controller.emitir()">
+            @if (controller.ocupado()) { <ion-spinner name="dots" /> Emitiendo… } @else { Emitir factura }
+          </ion-button>
+        }
+      }
+    </div>
+  </ion-footer>
+}

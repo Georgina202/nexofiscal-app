@@ -1,0 +1,355 @@
+// Estilos de Emisión. Solo variables del tema (docs/GUIA_DE_DISENO.md).
+// Los valores después de la coma son respaldo mientras se crea src/theme/variables.scss.
+
+:host {
+  --fondo: var(--nf-bg, #f4f6f9);
+  --superficie: var(--nf-surface, #ffffff);
+  --borde: var(--nf-border, #dde3ea);
+  --texto: var(--nf-text, #182230);
+  --texto-suave: var(--nf-text-muted, #64748b);
+  --azul: var(--nf-navy, #10243a);
+  --verde: var(--nf-green, #397b61);
+  --rojo: var(--nf-red, #b54444);
+  --naranja: var(--nf-orange, #b77926);
+  --radio: var(--nf-radius, 12px);
+  --esp-sm: var(--nf-space-sm, 8px);
+  --esp-md: var(--nf-space-md, 16px);
+  --esp-lg: var(--nf-space-lg, 24px);
+
+  // Respaldo del color principal mientras no exista src/theme/variables.scss.
+  // Son los mismos valores de la guía; se puede borrar cuando el tema esté creado.
+  --ion-color-primary: var(--nf-navy, #10243a);
+  --ion-color-primary-rgb: 16, 36, 58;
+  --ion-color-primary-contrast: #ffffff;
+  --ion-color-primary-contrast-rgb: 255, 255, 255;
+  --ion-color-primary-shade: #0e2033;
+  --ion-color-primary-tint: #283a4e;
+}
+
+// Encabezado claro con el título en azul marino (guía, sección 7).
+ion-toolbar {
+  --background: var(--superficie);
+  --color: var(--azul);
+  --border-width: 0;
+}
+
+ion-title {
+  font-weight: 600;
+}
+
+// Textos con mayúscula solo al inicio y sin sombras fuertes (guía, secciones 3 y 4).
+ion-button,
+ion-segment-button {
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+ion-button {
+  --box-shadow: none;
+}
+
+ion-segment-button {
+  min-height: var(--nf-touch, 48px);
+  --color-checked: var(--azul);
+  --indicator-color: var(--azul);
+  font-weight: 600;
+}
+
+ion-content {
+  --background: var(--fondo);
+  --color: var(--texto);
+}
+
+.page {
+  max-width: 40rem;
+  margin: 0 auto;
+  padding: var(--esp-md) var(--esp-md) var(--esp-lg);
+  font-size: var(--nf-font-body, 16px);
+}
+
+h1 {
+  margin: var(--esp-sm) 0 0;
+  font-size: var(--nf-font-title, 24px);
+  font-weight: 600;
+}
+
+h2 {
+  margin: var(--esp-lg) 0 var(--esp-sm);
+  font-size: var(--nf-font-subtitle, 18px);
+  font-weight: 600;
+}
+
+.muted,
+.ayuda,
+.vacio {
+  color: var(--texto-suave);
+  font-size: var(--nf-font-small, 14px);
+  font-weight: 400;
+}
+
+.ayuda {
+  display: flex;
+  gap: var(--esp-sm);
+  align-items: center;
+  margin: var(--esp-sm) 0 0;
+}
+
+// Tarjetas
+
+.card {
+  margin: 0 0 var(--esp-md);
+  padding: var(--esp-md);
+  border: 1px solid var(--borde);
+  border-radius: var(--radio);
+  background: var(--superficie);
+}
+
+.card.lista {
+  padding: 0;
+  overflow: hidden;
+}
+
+.card.destacada {
+  display: grid;
+  gap: 4px;
+  border-color: var(--azul);
+  background: var(--azul);
+  color: #ffffff;
+
+  .etiqueta,
+  .detalle {
+    font-size: var(--nf-font-small, 14px);
+    opacity: 0.85;
+  }
+
+  .monto {
+    font-size: var(--nf-font-title, 24px);
+    font-weight: 600;
+  }
+}
+
+.card.aviso p {
+  margin: 0 0 var(--esp-sm);
+}
+
+.seleccion {
+  display: flex;
+  gap: var(--esp-md);
+  align-items: center;
+
+  > ion-icon {
+    flex: none;
+    font-size: 24px;
+    color: var(--azul);
+  }
+
+  > div {
+    display: grid;
+    flex: 1;
+    min-width: 0;
+  }
+}
+
+.datos {
+  display: grid;
+  gap: var(--esp-sm);
+
+  div {
+    display: flex;
+    gap: var(--esp-md);
+    justify-content: space-between;
+  }
+
+  dt {
+    color: var(--texto-suave);
+    font-size: var(--nf-font-small, 14px);
+  }
+
+  dd {
+    margin: 0;
+    font-weight: 600;
+    text-align: right;
+    overflow-wrap: anywhere;
+  }
+}
+
+// Indicador de pasos
+
+.pasos {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--esp-sm);
+  margin: 0 0 var(--esp-lg);
+  padding: var(--esp-sm);
+  border: 1px solid var(--borde);
+  border-radius: var(--radio);
+  background: var(--superficie);
+  list-style: none;
+
+  li {
+    display: grid;
+    gap: 4px;
+    padding: var(--esp-sm) 0;
+    justify-items: center;
+    color: var(--texto-suave);
+    font-size: var(--nf-font-small, 14px);
+    text-align: center;
+  }
+
+  .numero {
+    display: grid;
+    width: 32px;
+    height: 32px;
+    place-items: center;
+    border: 1px solid var(--borde);
+    border-radius: 50%;
+    background: var(--superficie);
+    font-weight: 600;
+  }
+
+  .actual {
+    border-radius: var(--radio);
+    background: color-mix(in srgb, var(--azul) 7%, var(--superficie));
+    color: var(--azul);
+    font-weight: 600;
+
+    .numero {
+      border-color: var(--azul);
+      background: var(--azul);
+      color: #ffffff;
+    }
+  }
+
+  .hecho .numero {
+    border-color: var(--verde);
+    color: var(--verde);
+  }
+}
+
+// Controles
+
+ion-segment {
+  --background: var(--superficie);
+  border: 1px solid var(--borde);
+  border-radius: var(--radio);
+}
+
+ion-searchbar {
+  --background: var(--superficie);
+  --border-radius: var(--radio);
+  --box-shadow: none;
+  padding: 0 0 var(--esp-sm);
+  border-radius: var(--radio);
+}
+
+.cantidad {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+
+  ion-input {
+    width: 3.5rem;
+    min-height: 40px;
+    text-align: center;
+  }
+
+  ion-button {
+    min-width: 40px;
+    min-height: 40px;
+  }
+}
+
+.subtotal {
+  margin: 0;
+  text-align: right;
+}
+
+// Mensajes y estados
+
+.cargando {
+  display: flex;
+  gap: var(--esp-sm);
+  align-items: center;
+  color: var(--texto-suave);
+}
+
+.error,
+.advertencia {
+  display: flex;
+  gap: var(--esp-sm);
+  align-items: flex-start;
+  margin: var(--esp-sm) 0;
+  padding: 12px var(--esp-md);
+  border-radius: var(--radio);
+  font-size: var(--nf-font-small, 14px);
+
+  ion-icon {
+    flex: none;
+    font-size: 20px;
+  }
+}
+
+.error {
+  border: 1px solid var(--rojo);
+  background: color-mix(in srgb, var(--rojo) 8%, var(--superficie));
+  color: var(--rojo);
+}
+
+// El naranja no se usa como texto (contraste bajo): fondo suave con texto oscuro.
+.advertencia {
+  border: 1px solid var(--naranja);
+  background: color-mix(in srgb, var(--naranja) 12%, var(--superficie));
+  color: var(--texto);
+
+  ion-icon {
+    color: var(--naranja);
+  }
+}
+
+.resultado {
+  display: grid;
+  justify-items: center;
+  gap: var(--esp-sm);
+  margin: var(--esp-md) 0 var(--esp-lg);
+  text-align: center;
+
+  .resultado-icono {
+    font-size: 56px;
+  }
+
+  &.estado-aceptado .resultado-icono,
+  &.estado-aceptado_obs .resultado-icono {
+    color: var(--verde);
+  }
+
+  &.estado-rechazado .resultado-icono {
+    color: var(--rojo);
+  }
+
+  &.estado-enviado .resultado-icono {
+    color: var(--naranja);
+  }
+}
+
+// Botón principal fijo abajo
+
+ion-header { box-shadow: none; border-bottom: 1px solid var(--borde); }
+ion-header::after { display: none; }
+
+ion-footer {
+  border-top: 1px solid var(--borde);
+  background: var(--superficie);
+}
+
+.acciones {
+  max-width: 40rem;
+  margin: 0 auto;
+  padding: var(--esp-sm) var(--esp-md) var(--esp-sm);
+
+  ion-button {
+    min-height: var(--nf-touch, 48px);
+    --border-radius: var(--radio);
+    font-weight: 600;
+    text-transform: none;
+  }
+}
