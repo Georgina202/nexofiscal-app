@@ -33,7 +33,7 @@ addIcons({ calendarClearOutline });
     CommunityStateComponent,
   ],
   templateUrl: './news-detail.component.html',
-  styleUrl: '../community-page.css',
+  styleUrl: '../community-page.scss',
 })
 export class NewsDetailComponent implements OnInit {
   protected readonly controller = inject(NewsController);

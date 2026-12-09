@@ -26,7 +26,7 @@ addIcons({ calendarClearOutline, chevronForwardOutline, imageOutline });
     CommunityStateComponent,
   ],
   templateUrl: './news-list.component.html',
-  styleUrl: '../community-page.css',
+  styleUrl: '../community-page.scss',
 })
 export class NewsListComponent implements OnInit {
   protected readonly controller = inject(NewsController);

@@ -3,6 +3,8 @@ import { Browser } from '@capacitor/browser';
 import { Capacitor } from '@capacitor/core';
 import { FileViewer } from '@capacitor/file-viewer';
 import { Directory, Filesystem } from '@capacitor/filesystem';
+import { firstValueFrom } from 'rxjs';
+import { FacturasService } from '../../billing/services/facturas.service';
 import { COURSE_CREDENTIALS } from '../../shared/http/course-api.config';
 import { Adjunto, CategoriaAdjunto, CompartirResponse, Factura, MAX_ADJUNTOS } from '../models/invoice.model';
 import { Cooldown } from '../services/cooldown';
@@ -20,6 +22,7 @@ export type DetailBusy = 'refresh' | 'pdf' | 'share' | 'upload' | 'delete' | nul
 @Injectable()
 export class InvoiceDetailController {
   private readonly service = inject(InvoiceService);
+  private readonly facturas = inject(FacturasService);
   private readonly credentials = inject(COURSE_CREDENTIALS);
   readonly cooldown = new Cooldown(inject(DestroyRef));
   private id = '';
@@ -58,6 +61,25 @@ export class InvoiceDetailController {
       this.fail(e, 'No se pudo cargar la factura.');
     } finally {
       if (this.busy() === 'refresh') this.busy.set(null);
+    }
+  }
+
+  async consultarEstado(): Promise<void> {
+    const factura = this.factura();
+    if (!factura || USE_MOCK || this.begin('refresh')) return;
+
+    try {
+      const estado = await firstValueFrom(this.facturas.consultarEstado(factura.id));
+      this.factura.update(actual => actual?.id === factura.id ? {
+        ...actual,
+        estado_dgii: estado.estado_dgii,
+        mensaje_dgii: estado.mensaje_dgii,
+      } : actual);
+      this.notice.set(estado.sugerencia || 'Estado consultado.');
+    } catch (error) {
+      this.fail(error, 'No se pudo consultar el estado en la DGII.');
+    } finally {
+      this.busy.set(null);
     }
   }
 

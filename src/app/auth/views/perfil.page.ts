@@ -1,13 +1,12 @@
 import { Component, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { IonButton, IonContent, IonHeader, IonIcon, IonSpinner, IonTitle, IonToolbar } from '@ionic/angular';
+import { IonBackButton, IonButton, IonButtons, IonContent, IonHeader, IonIcon, IonSpinner, IonTitle, IonToolbar } from '@ionic/angular';
 import { addIcons } from 'ionicons';
 import { cameraOutline, imagesOutline, keyOutline, logOutOutline, personCircleOutline } from 'ionicons/icons';
-import { ModuleNavigationComponent } from '../../shared/views/module-navigation.component';
 import { PerfilController } from '../controllers/perfil.controller';
 
 @Component({
-  imports: [RouterLink, IonButton, IonContent, IonHeader, IonIcon, IonSpinner, IonTitle, IonToolbar, ModuleNavigationComponent],
+  imports: [RouterLink, IonBackButton, IonButton, IonButtons, IonContent, IonHeader, IonIcon, IonSpinner, IonTitle, IonToolbar],
   providers: [PerfilController],
   templateUrl: './perfil.page.html',
   styleUrls: ['./auth.shared.scss', './perfil.page.scss'],

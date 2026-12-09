@@ -102,14 +102,17 @@ export class FacturasService {
     return this.api.request<unknown>('POST', '/facturas', { body: factura }).pipe(map(leerFactura));
   }
 
+  consultarEstado(id: string): Observable<EstadoFactura> {
+    return this.api.request<unknown>('GET', `/facturas/${encodeURIComponent(id)}/estado`).pipe(map(leerEstado));
+  }
+
   /**
    * Consulta el estado en DGII cada 3 segundos hasta `es_final: true`
    * (o un máximo de ~2 minutos). Emite cada estado consultado.
    */
   seguirEstado(id: string): Observable<EstadoFactura> {
     return timer(0, INTERVALO_ESTADO_MS).pipe(
-      exhaustMap(() => this.api.request<unknown>('GET', `/facturas/${encodeURIComponent(id)}/estado`)),
-      map(leerEstado),
+      exhaustMap(() => this.consultarEstado(id)),
       takeWhile(estado => !estado.es_final, true),
       take(MAXIMO_CONSULTAS_ESTADO),
     );

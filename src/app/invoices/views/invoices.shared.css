@@ -4,20 +4,20 @@
  * Cuando exista src/theme/variables.scss, apunta estas variables a las del tema compartido.
  */
 :host {
-  --c-navy: #10243A;
-  --c-green: #397B61;
-  --c-bg: #F4F6F9;
-  --c-card: #FFFFFF;
+  --c-navy: var(--nf-navy, #10243a);
+  --c-green: var(--nf-green, #397b61);
+  --c-bg: var(--nf-bg, #f4f6f9);
+  --c-card: var(--nf-surface, #fff);
   --c-text: #182230;
   --c-muted: #64748B;
   --c-red: #B54444;
   --c-orange: #B77926;
-  --c-border: #DDE3EA;
+  --c-border: var(--nf-border, #dde3ea);
   --radius: 12px;
   --gap: 16px;
 
   display: block;
-  position: fixed;
+  position: absolute;
   inset: 0;
   overflow-y: auto;
   overscroll-behavior: contain;
@@ -40,8 +40,9 @@
   gap: 8px;
   min-height: calc(56px + env(safe-area-inset-top, 0px));
   padding: env(safe-area-inset-top, 0px) 8px 0;
-  background: var(--c-navy);
-  color: #fff;
+  background: var(--c-card);
+  color: var(--c-navy);
+  border-bottom: 1px solid var(--c-border);
 }
 .bar-title { margin: 0; font-size: 18px; font-weight: 600; text-align: center; flex: 1; }
 .bar-link, .bar-btn {
@@ -111,3 +112,8 @@
 .alert { margin: 0; padding: 12px 16px; border-radius: var(--radius); border: 1px solid var(--c-red); background: #fff; color: #8F3434; font-size: 14px; }
 .alert-warn { border-color: var(--c-orange); color: #8A5A17; }
 .notice { margin: 0; padding: 12px 16px; border-radius: var(--radius); border: 1px solid var(--c-green); background: #fff; color: #2C6049; font-size: 14px; }
+
+.bar { background: var(--c-card); color: var(--c-navy); border-bottom: 1px solid var(--c-border); }
+.bar .bar-link, .bar .bar-btn { color: var(--c-navy); }
+.bar-title { color: var(--c-navy); }
+.page > .state { border: 1px solid var(--c-border); border-radius: var(--radius); background: var(--c-card); }

@@ -1,9 +1,17 @@
 <ion-header class="community-header">
   <ion-toolbar class="home-toolbar">
-    <div class="page-heading">
-      <span class="brand-label">NexoFiscal</span>
-      <h1>Comunidad</h1>
-    </div>
+    <ion-buttons slot="start">
+      <ion-button routerLink="/dashboard" aria-label="Volver al panel">
+        <ion-icon slot="icon-only" name="arrow-back-outline" aria-hidden="true" />
+      </ion-button>
+    </ion-buttons>
+    <ion-title>Comunidad</ion-title>
+    <ion-buttons slot="end">
+      <ion-button class="new-invoice" fill="outline" routerLink="/billing/new">
+        <ion-icon slot="start" name="add-outline" aria-hidden="true" />
+        Nueva factura
+      </ion-button>
+    </ion-buttons>
   </ion-toolbar>
 </ion-header>
 
@@ -12,14 +20,17 @@
     <ion-refresher-content pullingText="Desliza para actualizar" refreshingSpinner="crescent" />
   </ion-refresher>
   <main class="community-container">
-    <ion-segment class="community-segment" [value]="section()" (ionChange)="select($event)">
+    <ion-segment class="community-segment" aria-label="Secciones de Comunidad" [value]="section()" (ionChange)="select($event)">
       <ion-segment-button value="news" [class.segment-active]="section() === 'news'">
+        <ion-icon name="newspaper-outline" aria-hidden="true" />
         <ion-label>Noticias</ion-label>
       </ion-segment-button>
       <ion-segment-button value="videos" [class.segment-active]="section() === 'videos'">
+        <ion-icon name="play-circle-outline" aria-hidden="true" />
         <ion-label>Videos</ion-label>
       </ion-segment-button>
       <ion-segment-button value="forum" [class.segment-active]="section() === 'forum'">
+        <ion-icon name="chatbubbles-outline" aria-hidden="true" />
         <ion-label>Foro</ion-label>
       </ion-segment-button>
     </ion-segment>

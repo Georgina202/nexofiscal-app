@@ -1,7 +1,7 @@
 <header class="bar">
   <a class="bar-link" routerLink="/invoices"><app-icon name="chevron-left" /> Facturas</a>
   <h1 class="bar-title">Detalle</h1>
-  <button type="button" class="bar-btn" (click)="ctrl.load()" [disabled]="ctrl.busy() !== null || ctrl.cooldown.remaining() > 0" aria-label="Actualizar estado">
+  <button type="button" class="bar-btn" (click)="ctrl.consultarEstado()" [disabled]="!ctrl.factura() || ctrl.busy() !== null || ctrl.cooldown.remaining() > 0" aria-label="Consultar estado en la DGII">
     <app-icon name="refresh" />
   </button>
 </header>

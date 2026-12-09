@@ -1,10 +1,9 @@
 import { Component, inject } from '@angular/core';
 import { IonButton, IonContent, IonHeader, IonSpinner, IonTitle, IonToolbar } from '@ionic/angular';
-import { ModuleNavigationComponent } from '../../../shared/views/module-navigation.component';
 import { DashboardController } from '../controllers/dashboard.controller';
 
 @Component({
-  imports: [IonButton, IonContent, IonHeader, IonSpinner, IonTitle, IonToolbar, ModuleNavigationComponent],
+  imports: [IonButton, IonContent, IonHeader, IonSpinner, IonTitle, IonToolbar],
   providers: [DashboardController],
   templateUrl: './dashboard.page.html',
   styleUrl: './dashboard.page.scss',

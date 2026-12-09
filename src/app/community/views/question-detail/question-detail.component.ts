@@ -50,7 +50,7 @@ interface RefresherTarget { complete(): Promise<void> }
     CommunityStateComponent,
   ],
   templateUrl: './question-detail.component.html',
-  styleUrl: '../community-page.css',
+  styleUrl: '../community-page.scss',
 })
 export class QuestionDetailComponent implements OnInit {
   protected readonly controller = inject(ForumController);

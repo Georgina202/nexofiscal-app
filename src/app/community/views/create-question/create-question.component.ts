@@ -35,7 +35,7 @@ import { CommunityStateComponent } from '../components/community-state/community
     CommunityStateComponent,
   ],
   templateUrl: './create-question.component.html',
-  styleUrl: '../community-page.css',
+  styleUrl: '../community-page.scss',
 })
 export class CreateQuestionComponent implements OnInit {
   protected readonly controller = inject(ForumController);

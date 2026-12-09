@@ -1,9 +1,11 @@
 <ion-header>
-  <ion-toolbar><ion-title>Mi perfil</ion-title></ion-toolbar>
+  <ion-toolbar>
+    <ion-buttons slot="start"><ion-back-button defaultHref="/more" aria-label="Volver a Más" /></ion-buttons>
+    <ion-title>Mi perfil</ion-title>
+  </ion-toolbar>
 </ion-header>
 
 <ion-content>
-  <app-module-navigation />
 
   @let estado = controller.estado();
   @switch (estado.kind) {
@@ -20,14 +22,15 @@
       @let usuario = estado.perfil.usuario;
       @let foto = controller.foto;
 
-      <section class="card perfil" aria-labelledby="foto-title">
-        <h2 id="foto-title" class="sr-only">Foto de perfil</h2>
-        @if (usuario.foto_url) {
-          <img class="avatar" [src]="usuario.foto_url" alt="Foto de perfil de {{ usuario.nombre }}" />
-        } @else {
-          <ion-icon class="avatar" name="person-circle-outline" aria-hidden="true" />
-        }
-        <h1>{{ usuario.nombre }} {{ usuario.apellido }}</h1>
+      <section class="card perfil" aria-labelledby="perfil-title">
+        <div class="perfil-identidad">
+          @if (usuario.foto_url) {
+            <img class="avatar" [src]="usuario.foto_url" alt="Foto de perfil de {{ usuario.nombre }}" />
+          } @else {
+            <ion-icon class="avatar" name="person-circle-outline" aria-hidden="true" />
+          }
+          <h1 id="perfil-title">{{ usuario.nombre }} {{ usuario.apellido }}</h1>
+        </div>
 
         <div class="acciones-foto">
           <ion-button fill="outline" [disabled]="foto.enviando() || foto.esperando()" (click)="camara.click()">
@@ -55,7 +58,7 @@
         <h2 id="datos-title">Datos de la cuenta</h2>
         <dl class="datos">
           <div><dt>Correo</dt><dd>{{ usuario.correo }}</dd></div>
-          <div><dt>Matrícula</dt><dd>{{ usuario.matricula }}</dd></div>
+          <div><dt>Matrícula</dt><dd>{{ usuario.matricula || '—' }}</dd></div>
           @if (estado.perfil.estudiante) {
             <div><dt>Estudiante</dt><dd>{{ estado.perfil.estudiante }}</dd></div>
           }

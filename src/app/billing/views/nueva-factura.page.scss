@@ -28,7 +28,7 @@
 
 // Encabezado claro con el título en azul marino (guía, sección 7).
 ion-toolbar {
-  --background: var(--fondo);
+  --background: var(--superficie);
   --color: var(--azul);
   --border-width: 0;
 }
@@ -179,13 +179,17 @@ h2 {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: var(--esp-sm);
-  margin: 0 0 var(--esp-sm);
-  padding: 0;
+  margin: 0 0 var(--esp-lg);
+  padding: var(--esp-sm);
+  border: 1px solid var(--borde);
+  border-radius: var(--radio);
+  background: var(--superficie);
   list-style: none;
 
   li {
     display: grid;
     gap: 4px;
+    padding: var(--esp-sm) 0;
     justify-items: center;
     color: var(--texto-suave);
     font-size: var(--nf-font-small, 14px);
@@ -204,7 +208,9 @@ h2 {
   }
 
   .actual {
-    color: var(--texto);
+    border-radius: var(--radio);
+    background: color-mix(in srgb, var(--azul) 7%, var(--superficie));
+    color: var(--azul);
     font-weight: 600;
 
     .numero {
@@ -327,14 +333,18 @@ ion-searchbar {
 
 // Botón principal fijo abajo
 
+ion-header { box-shadow: none; border-bottom: 1px solid var(--borde); }
+ion-header::after { display: none; }
+
 ion-footer {
-  background: var(--fondo);
+  border-top: 1px solid var(--borde);
+  background: var(--superficie);
 }
 
 .acciones {
   max-width: 40rem;
   margin: 0 auto;
-  padding: var(--esp-sm) var(--esp-md) calc(var(--esp-sm) + var(--ion-safe-area-bottom, 0px));
+  padding: var(--esp-sm) var(--esp-md) var(--esp-sm);
 
   ion-button {
     min-height: var(--nf-touch, 48px);
