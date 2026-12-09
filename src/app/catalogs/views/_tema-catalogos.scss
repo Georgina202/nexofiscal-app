@@ -1,0 +1,41 @@
+:host {
+  --nf-navy: #10243a;
+  --nf-green: #397b61;
+  --nf-bg: #f4f6f9;
+  --nf-surface: #fff;
+  --nf-border: #dde3ea;
+  --nf-radius: 12px;
+  --nf-space-sm: 8px;
+  --nf-space-md: 16px;
+  --nf-space-lg: 24px;
+  --nf-font-small: 14px;
+  --nf-touch: 48px;
+  font-family: Inter, system-ui, sans-serif;
+}
+
+ion-toolbar {
+  --background: var(--nf-surface);
+  --color: var(--nf-navy);
+  --border-color: var(--nf-border);
+}
+
+ion-title {
+  font-weight: 650;
+}
+
+ion-content {
+  --background: var(--nf-bg);
+  --color: var(--nf-navy);
+}
+
+ion-button {
+  --border-radius: var(--nf-radius);
+  --ion-color-primary: var(--nf-navy);
+  --ion-color-primary-rgb: 16, 36, 58;
+  --ion-color-primary-contrast: #fff;
+  --ion-color-primary-shade: #0e2033;
+  --ion-color-primary-tint: #283a4e;
+  min-height: var(--nf-touch);
+  text-transform: none;
+  letter-spacing: normal;
+}

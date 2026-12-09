@@ -2,7 +2,7 @@
   <ion-toolbar>
     <ion-title>Catálogos</ion-title>
   </ion-toolbar>
-  <ion-toolbar>
+  <ion-toolbar class="filtros">
     <ion-searchbar
       [value]="controller.busqueda()"
       [placeholder]="controller.segmento() === 'clientes' ? 'Buscar por nombre, RNC o correo' : 'Buscar por nombre o código'"
@@ -10,7 +10,7 @@
       (ionInput)="controller.buscar($event.detail.value)"
     />
   </ion-toolbar>
-  <ion-toolbar>
+  <ion-toolbar class="filtros filtros-segmento">
     <ion-segment [value]="controller.segmento()" (ionChange)="controller.cambiarSegmento($event.detail.value)">
       <ion-segment-button value="clientes"><ion-label>Clientes</ion-label></ion-segment-button>
       <ion-segment-button value="productos"><ion-label>Productos</ion-label></ion-segment-button>
@@ -51,7 +51,7 @@
         </div>
       }
       @case ('ready') {
-        <ion-list lines="full">
+        <ion-list lines="none">
           @for (cliente of estado.items; track cliente.id) {
             <ion-item button detail="false" (click)="controller.editarCliente(cliente)">
               <ion-label>
@@ -123,7 +123,7 @@
         </div>
       }
       @case ('ready') {
-        <ion-list lines="full">
+        <ion-list lines="none">
           @for (producto of estado.items; track producto.id) {
             <ion-item button detail="false" (click)="controller.editarProducto(producto)">
               <ion-label>

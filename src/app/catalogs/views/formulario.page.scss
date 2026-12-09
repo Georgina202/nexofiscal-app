@@ -1,3 +1,5 @@
+@use 'tema-catalogos';
+
 form {
   display: flex;
   flex-direction: column;
@@ -63,4 +65,22 @@ ion-select {
 .boton-guardar {
   min-height: var(--nf-touch);
   margin-top: var(--nf-space-sm);
+}
+
+form {
+  max-width: 680px;
+  margin-inline: auto;
+  padding: var(--nf-space-md);
+  border: 1px solid var(--nf-border);
+  border-radius: var(--nf-radius);
+  background: var(--nf-surface);
+  box-shadow: 0 1px 2px rgb(16 36 58 / 6%);
+}
+
+.campo-con-accion ion-input {
+  min-width: 0;
+}
+
+ion-back-button {
+  --color: var(--nf-navy);
 }

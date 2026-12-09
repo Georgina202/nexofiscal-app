@@ -1,3 +1,5 @@
+@use 'tema-catalogos';
+
 .estado {
   display: flex;
   flex-direction: column;
@@ -37,4 +39,63 @@
 ion-item ion-button {
   min-width: var(--nf-touch);
   min-height: var(--nf-touch);
+}
+
+.filtros {
+  --padding-start: 12px;
+  --padding-end: 12px;
+}
+
+.filtros-segmento {
+  --padding-bottom: 12px;
+}
+
+ion-searchbar {
+  --background: var(--nf-bg);
+  --border-radius: var(--nf-radius);
+  --box-shadow: none;
+  --color: var(--nf-navy);
+  padding: 4px 0;
+}
+
+ion-segment {
+  background: var(--nf-bg);
+  border: 1px solid var(--nf-border);
+  border-radius: var(--nf-radius);
+}
+
+ion-segment-button {
+  --color: var(--nf-navy);
+  --color-checked: var(--nf-green);
+  --indicator-color: var(--nf-green);
+  min-height: var(--nf-touch);
+  text-transform: none;
+  letter-spacing: normal;
+}
+
+ion-list {
+  display: grid;
+  gap: 10px;
+  background: transparent;
+  padding: 0;
+}
+
+ion-item {
+  --background: var(--nf-surface);
+  --color: var(--nf-navy);
+  --min-height: 72px;
+  border: 1px solid var(--nf-border);
+  border-radius: var(--nf-radius);
+  box-shadow: 0 1px 2px rgb(16 36 58 / 6%);
+}
+
+.estado {
+  padding: var(--nf-space-lg) var(--nf-space-md);
+  border: 1px solid var(--nf-border);
+  border-radius: var(--nf-radius);
+  background: var(--nf-surface);
+}
+
+.precio {
+  color: var(--nf-green);
 }
