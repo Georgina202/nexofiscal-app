@@ -43,6 +43,26 @@ ion-toolbar.home-toolbar {
   --padding-end: 16px;
 }
 
+.community-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-block-end: 8px;
+}
+
+.community-actions ion-button {
+  --background: var(--community-primary);
+  --border-color: var(--community-primary);
+  --color: var(--community-surface);
+  min-height: 48px;
+  margin: 0;
+}
+
+.community-actions ion-button[fill='outline'] {
+  --background: transparent;
+  --color: var(--community-primary);
+}
+
 .page-heading {
   display: flex;
   min-height: 70px;

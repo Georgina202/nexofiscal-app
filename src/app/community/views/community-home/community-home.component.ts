@@ -1,6 +1,7 @@
 import { Component, inject, signal } from '@angular/core';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, RouterLink } from '@angular/router';
 import {
+  IonButton,
   IonContent,
   IonHeader,
   IonLabel,
@@ -24,6 +25,8 @@ interface RefresherTarget { complete(): Promise<void> }
 @Component({
   selector: 'app-community-home',
   imports: [
+    RouterLink,
+    IonButton,
     IonContent,
     IonHeader,
     IonLabel,
