@@ -1,0 +1,40 @@
+.estado {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--nf-space-sm);
+  margin: var(--nf-space-lg) 0;
+  text-align: center;
+  color: var(--ion-color-medium);
+
+  ion-icon {
+    font-size: 48px;
+  }
+
+  p {
+    margin: 0;
+  }
+
+  .ayuda {
+    font-size: var(--nf-font-small);
+  }
+
+  &.error {
+    color: var(--ion-color-danger);
+  }
+}
+
+.boton-agregar {
+  margin: var(--nf-space-sm) var(--nf-space-md);
+  min-height: var(--nf-touch);
+}
+
+.precio {
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+ion-item ion-button {
+  min-width: var(--nf-touch);
+  min-height: var(--nf-touch);
+}

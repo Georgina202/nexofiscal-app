@@ -1,0 +1,184 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Catálogos</ion-title>
+  </ion-toolbar>
+  <ion-toolbar>
+    <ion-searchbar
+      [value]="controller.busqueda()"
+      [placeholder]="controller.segmento() === 'clientes' ? 'Buscar por nombre, RNC o correo' : 'Buscar por nombre o código'"
+      [debounce]="400"
+      (ionInput)="controller.buscar($event.detail.value)"
+    />
+  </ion-toolbar>
+  <ion-toolbar>
+    <ion-segment [value]="controller.segmento()" (ionChange)="controller.cambiarSegmento($event.detail.value)">
+      <ion-segment-button value="clientes"><ion-label>Clientes</ion-label></ion-segment-button>
+      <ion-segment-button value="productos"><ion-label>Productos</ion-label></ion-segment-button>
+    </ion-segment>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  @if (controller.segmento() === 'clientes') {
+    @let lista = controller.listaClientes;
+    @let estado = lista.estado();
+    @switch (estado.kind) {
+      @case ('loading') {
+        <p class="estado" role="status"><ion-spinner name="crescent" /> Cargando clientes…</p>
+      }
+      @case ('empty') {
+        <div class="estado" role="status">
+          <ion-icon name="people-outline" aria-hidden="true" />
+          @if (estado.busqueda) {
+            <p>No hay clientes que coincidan con «{{ estado.busqueda }}».</p>
+          } @else {
+            <p>Aún no tienes clientes.</p>
+            <p class="ayuda">Toca «Agregar cliente» para crear el primero.</p>
+          }
+        </div>
+      }
+      @case ('error') {
+        <div class="estado error" role="alert">
+          <ion-icon name="alert-circle-outline" aria-hidden="true" />
+          <p>{{ estado.message }}</p>
+          <ion-button fill="outline" [disabled]="lista.espera.segundos() > 0" (click)="lista.cargar()">
+            @if (lista.espera.segundos() > 0) {
+              Reintentar en {{ lista.espera.segundos() }} s
+            } @else {
+              Reintentar
+            }
+          </ion-button>
+        </div>
+      }
+      @case ('ready') {
+        <ion-list lines="full">
+          @for (cliente of estado.items; track cliente.id) {
+            <ion-item button detail="false" (click)="controller.editarCliente(cliente)">
+              <ion-label>
+                <h2>{{ cliente.nombre }}</h2>
+                <p>
+                  {{ cliente.rnc || 'Sin RNC' }}
+                  @if (cliente.correo) { · {{ cliente.correo }} }
+                </p>
+              </ion-label>
+              <ion-button
+                slot="end"
+                fill="clear"
+                color="danger"
+                aria-label="Eliminar cliente {{ cliente.nombre }}"
+                (click)="$event.stopPropagation(); controller.confirmarEliminarCliente(cliente)"
+              >
+                <ion-icon slot="icon-only" name="trash-outline" />
+              </ion-button>
+            </ion-item>
+          }
+        </ion-list>
+        @if (lista.hayMas) {
+          <ion-button
+            fill="outline"
+            expand="block"
+            [disabled]="estado.cargandoMas || lista.espera.segundos() > 0"
+            (click)="lista.cargarMas()"
+          >
+            @if (estado.cargandoMas) {
+              <ion-spinner name="crescent" />
+            } @else if (lista.espera.segundos() > 0) {
+              Espera {{ lista.espera.segundos() }} s
+            } @else {
+              Cargar más ({{ estado.items.length }} de {{ estado.total }})
+            }
+          </ion-button>
+        }
+      }
+    }
+  } @else {
+    @let lista = controller.listaProductos;
+    @let estado = lista.estado();
+    @switch (estado.kind) {
+      @case ('loading') {
+        <p class="estado" role="status"><ion-spinner name="crescent" /> Cargando productos…</p>
+      }
+      @case ('empty') {
+        <div class="estado" role="status">
+          <ion-icon name="cube-outline" aria-hidden="true" />
+          @if (estado.busqueda) {
+            <p>No hay productos que coincidan con «{{ estado.busqueda }}».</p>
+          } @else {
+            <p>Aún no tienes productos.</p>
+            <p class="ayuda">Toca «Agregar producto» para crear el primero.</p>
+          }
+        </div>
+      }
+      @case ('error') {
+        <div class="estado error" role="alert">
+          <ion-icon name="alert-circle-outline" aria-hidden="true" />
+          <p>{{ estado.message }}</p>
+          <ion-button fill="outline" [disabled]="lista.espera.segundos() > 0" (click)="lista.cargar()">
+            @if (lista.espera.segundos() > 0) {
+              Reintentar en {{ lista.espera.segundos() }} s
+            } @else {
+              Reintentar
+            }
+          </ion-button>
+        </div>
+      }
+      @case ('ready') {
+        <ion-list lines="full">
+          @for (producto of estado.items; track producto.id) {
+            <ion-item button detail="false" (click)="controller.editarProducto(producto)">
+              <ion-label>
+                <h2>{{ producto.nombre }}</h2>
+                <p>
+                  {{ producto.codigo || 'Sin código' }}
+                  @if (producto.categoria) { · {{ producto.categoria }} }
+                  · ITBIS {{ producto.tasa_itbis }} %
+                </p>
+                @if (producto.bien_servicio === 2) {
+                  <ion-badge color="medium">Servicio</ion-badge>
+                }
+                @if (!producto.activo) {
+                  <ion-badge color="medium">Inactivo</ion-badge>
+                }
+              </ion-label>
+              <span slot="end" class="precio">{{ dinero(producto.precio) }}</span>
+              <ion-button
+                slot="end"
+                fill="clear"
+                color="danger"
+                aria-label="Eliminar producto {{ producto.nombre }}"
+                (click)="$event.stopPropagation(); controller.confirmarEliminarProducto(producto)"
+              >
+                <ion-icon slot="icon-only" name="trash-outline" />
+              </ion-button>
+            </ion-item>
+          }
+        </ion-list>
+        @if (lista.hayMas) {
+          <ion-button
+            fill="outline"
+            expand="block"
+            [disabled]="estado.cargandoMas || lista.espera.segundos() > 0"
+            (click)="lista.cargarMas()"
+          >
+            @if (estado.cargandoMas) {
+              <ion-spinner name="crescent" />
+            } @else if (lista.espera.segundos() > 0) {
+              Espera {{ lista.espera.segundos() }} s
+            } @else {
+              Cargar más ({{ estado.items.length }} de {{ estado.total }})
+            }
+          </ion-button>
+        }
+      }
+    }
+  }
+</ion-content>
+
+<ion-footer>
+  <ion-toolbar>
+    <ion-button expand="block" class="boton-agregar" (click)="controller.agregar()">
+      <ion-icon slot="start" name="add-outline" />
+      {{ controller.segmento() === 'clientes' ? 'Agregar cliente' : 'Agregar producto' }}
+    </ion-button>
+  </ion-toolbar>
+</ion-footer>
